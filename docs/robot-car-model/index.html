@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Car Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering reference sheet, dense and exact
+   IDEA a build drawing you can turn in your hands, with an exploded view
+   PICTURE the 3D robot, large, with parts that light up from the list
+   COLOUR white ground, ink #121212, red #e3120b for selection, slate #2e6f8e, panel #e3ecf0
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: title row, model two-thirds left, parts list right; phone: title, model, controls, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#55606a,#9fb0ba);--rule:light-dark(#d5dde2,#26343c);--panel:light-dark(#e3ecf0,#17242b);--scene:light-dark(#e9f0f3,#142128);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb3d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:12px}
+h1{font:600 clamp(30px,4vw,46px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:1px solid var(--ink);margin-top:20px}
+.figs div{padding:10px 14px 10px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 26px/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.stage{display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:28px;background:var(--rule);margin:0 4px}
+.fig{position:relative;min-height:clamp(360px,58vh,620px);background:var(--scene);border:1px solid var(--rule)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.fail{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+.info{border-top:2px solid var(--red);padding:12px 0 0}
+.info h2{font:600 22px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+.info p{margin:0 0 6px;font-size:15px}
+.info .meta{font-size:13px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.list li{border-bottom:1px solid var(--rule)}
+.list button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:8px 4px;min-height:48px}
+.list button:hover{background:var(--panel)}
+.list button[aria-pressed=true]{background:var(--panel);color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:2px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.nm{font-weight:500;font-size:15px}
+.ph{font-size:13px;color:var(--mute);white-space:nowrap}
+.list button[aria-pressed=true] .nm{color:var(--red)}
+.side{display:flex;flex-direction:column;gap:16px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.scenebg{position:absolute;width:0;height:0;background:var(--scene)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs b{font-size:22px}.sep{display:none}button{padding:0 11px}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<span class="tab">Build reference</span>
+<h1>Robot car: rear hub drive, Ackermann front steering</h1>
+<p class="lede">Two 10 in hub motors drive the rear. Go-kart spindles steer the front wheels, pushed by a wiper motor servo. Everything else sits on a 1/4 in HDPE deck over a 2040 aluminum frame. Drag to turn it, press Steer to watch the front end work, and pick a part to light it up.</p>
+<div class="figs">
+<div><b>36 in</b><span>frame length</span></div>
+<div><b>about 32 in</b><span>width over the wheels</span></div>
+<div><b>about 28 in</b><span>wheelbase</span></div>
+<div><b>7 to 8 ft</b><span>turning circle</span></div>
+<div><b>55 to 65 lb</b><span>estimated weight</span></div>
+</div>
+
+<div class="main">
+<div class="stage">
+<div class="bar" role="group" aria-label="View controls">
+<button id="v-iso" data-view="iso" aria-pressed="true">3/4 view</button>
+<button id="v-side" data-view="side" aria-pressed="false">Side</button>
+<button id="v-top" data-view="top" aria-pressed="false">Top</button>
+<button id="v-front" data-view="front" aria-pressed="false">Front</button>
+<span class="sep" aria-hidden="true"></span>
+<button id="explode" aria-pressed="false">Exploded view</button>
+<button id="steer" aria-pressed="false">Steer</button>
+<button id="spin" aria-pressed="false">Spin</button>
+</div>
+<div class="fig" id="fig">
+<span class="scenebg" id="scenebg"></span>
+<p class="hint" id="hint">Drag to orbit · right-drag to pan</p>
+<div class="fail" id="fail">The 3D view needs WebGL, which this browser didn't provide. The parts list still describes every piece.</div>
+</div>
+</div>
+
+<div class="side">
+<div class="info" id="info" aria-live="polite">
+<h2 id="i-name">Pick a part</h2>
+<p id="i-spec">Each part in the list lights up in red on the model. Exploded view pulls the layers apart so you can see how they stack.</p>
+<p class="meta" id="i-meta"></p>
+</div>
+<ul class="list" id="list"></ul>
+<p class="note">Dimensions are planning estimates. Measure the hub motor axle height and the front wheel and spindle sizes before cutting any plates.</p>
+</div>
+</div>
+</div>
+</section>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+{
+const parts=[
+{id:'frame',name:'Frame',color:'#b9c2ca',phase:'Phase 2',spec:'2040 aluminum extrusion: two 36 in side rails and three 22.4 in cross members (rear, middle, front), joined with corner brackets and T-nuts.',meta:'Uses 4 of the 5 sticks in a 1000 mm 5-pack, with one spare.'},
+{id:'deck',name:'Deck',color:'#f1f1ec',phase:'Phase 2',spec:'1/4 in HDPE sheet, 24 x 36 in, bolted to the top of the rails. Everything above the frame mounts to it.',meta:'Drill and tap, or use T-nuts through the deck into the rails.'},
+{id:'wheels',name:'Rear hub motors',color:'#222628',phase:'Phase 1',spec:'Two 10 in G30-style direct-drive hub motors, 36V, 350 to 500W, pneumatic tires. The motor is the wheel: the axle stays still and the tire spins around it.',meta:'Confirm hall sensor cable and axle diameter before buying.'},
+{id:'plates',name:'Dropout plates',color:'#9aa6b0',phase:'Phase 2',spec:'1/4 in 6061 aluminum. An inner plate on the rail, an outer plate past the tire, and a bridge across the top, so each axle is clamped on both ends.',meta:'Cut the axle slot to match the flats on the motor axle.'},
+{id:'steering',name:'Front steering',color:'#3a3f43',phase:'Phase 2',spec:'A 1/4 in steel plate across the front carries go-kart kingpin brackets and 5/8 in spindles with 9 in pneumatic wheels. Steering arms aim at the middle of the rear axle and a tie rod joins them, so the inner wheel turns more (Ackermann).',meta:'Add mechanical end stops on the spindles. Set toe close to zero.'},
+{id:'servo',name:'Steering servo',color:'#c98a1e',phase:'Phase 2',spec:'A 12V windshield wiper motor under the front plate turns a crank arm, and a drag link pushes the tie rod. An AS5600 reads the angle, a BTS7960 H-bridge drives the motor, and the Nucleo runs the position loop.',meta:'Runs from a 36V to 12V buck. The worm gear holds the angle over bumps.'},
+{id:'battery',name:'Battery',color:'#2e6f8e',phase:'Phase 1',spec:'36V 10S Li-ion, about 20Ah, 30A BMS. Sits low and centered on the deck for balance.',meta:'42V full charge stays under the ODrive S1 limit of 50.5V.'},
+{id:'power',name:'Fuse and contactor',color:'#c98a1e',phase:'Phase 1',spec:'Main fuse right at the battery, then a 100A DC contactor that the e-stop opens to cut motor power.',meta:'Logic power for the Pi and Nucleo stays on after an e-stop.'},
+{id:'bay',name:'Electronics bay',color:'#7f9aa8',phase:'Phase 2 to 3',spec:'A covered box on the front half of the deck: 3D-printed PETG or a project box, with vents over the ODrives.',meta:'Keep motor wires on one side and CAN and USB on the other.'},
+{id:'ctrl',name:'Controllers',color:'#2c6e49',phase:'Phase 0 to 3',spec:'Two ODrive S1s on heat spreader plates, the NUCLEO-G474RE main controller (STM32G474, Cortex-M4F at 170 MHz) with an Adafruit CAN Pal transceiver, the Pi 5, and the 5V buck converter. ODrives and Nucleo share one CAN bus. The Nucleo also runs the steering servo loop and the electronic differential.',meta:'Same G4 family as the ESC1 and the planned custom PCB. The Nucleo and CAN Pal come straight from phase 0.'},
+{id:'estop',name:'E-stop',color:'#e3120b',phase:'Phase 1',spec:'Red mushroom button at the rear, twist to release. Pressing it drops the contactor and disconnects both ODrives from the battery.',meta:'Put it where you can hit it while the robot drives away from you.'},
+{id:'camera',name:'Camera mast',color:'#55606a',phase:'Phase 4',spec:'A short post at the front carrying the Pi Camera Module 3 for the live video feed. A lidar can sit on top in phase 7.',meta:'Mount it high enough to see over the deck edge.'}
+];
+const listEl=document.getElementById('list');
+listEl.innerHTML=parts.map(p=>`<li><button id="p-${p.id}" data-id="${p.id}" aria-pressed="false"><span class="sw" style="background:${p.color}"></span><span class="nm">${p.name}</span><span class="ph">${p.phase}</span></button></li>`).join('');
+
+const fig=document.getElementById('fig');
+const fail=(msg)=>{const f=document.getElementById('fail');f.style.display='grid';if(msg)f.textContent='The 3D view could not start: '+msg+'. The parts list still describes every piece.';document.getElementById('hint').style.display='none';};
+let ok=typeof THREE!=='undefined'&&typeof THREE.OrbitControls!=='undefined';
+if(!ok){fail(typeof THREE==='undefined'?'the 3D library did not load':'the camera controls did not load');}
+let renderer,scene,camera,controls,groups={},meshes=[],exploded=0,target=0,sel=null,camTo=null;
+if(ok){
+try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){ok=false;fail('WebGL is not available in this browser');}
+}
+if(ok){try{
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+fig.appendChild(renderer.domElement);
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(36,1,0.5,800);
+camera.position.set(46,34,48);
+controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.target.set(0,9,0);
+controls.enableDamping=true;
+controls.dampingFactor=0.08;
+controls.minDistance=25;controls.maxDistance=160;
+controls.maxPolarAngle=Math.PI*0.495;
+controls.autoRotateSpeed=1.2;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899a0,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.85);
+sun.position.set(30,60,25);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:150});
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(-40,20,-30);scene.add(fill);
+
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.18}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(120,30,0x8a9aa3,0x8a9aa3);
+grid.material.transparent=true;grid.material.opacity=0.18;scene.add(grid);
+
+parts.forEach(p=>{const g=new THREE.Group();g.userData.id=p.id;groups[p.id]=g;scene.add(g);});
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.55,metalness:0.1},o));
+const add=(id,geo,m,x,y,z,ex=[0,0,0],rot)=>{const mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);if(rot)mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.base=new THREE.Vector3(x,y,z);mesh.userData.ex=new THREE.Vector3(ex[0],ex[1],ex[2]);mesh.userData.id=id;groups[id].add(mesh);meshes.push(mesh);return mesh;};
+const box=(id,w,h,d,m,x,y,z,ex)=>add(id,new THREE.BoxGeometry(w,h,d),m,x,y,z,ex);
+
+const alu=()=>mat('#b9c2ca',{metalness:0.6,roughness:0.38});
+[-11.6,11.6].forEach(z=>box('frame',36,1.6,0.8,alu(),0,10.8,z));
+[-17.6,-2,17.6].forEach(x=>box('frame',0.8,1.6,22.4,alu(),x,10.8,0));
+box('deck',36,0.25,24,mat('#f1f1ec',{roughness:0.8}),0,11.73,0,[0,3,0]);
+
+[-1,1].forEach(s=>{
+ const tire=add('wheels',new THREE.TorusGeometry(3.9,1.1,18,40),mat('#222628',{roughness:0.9}),-14,5,s*14.2,[0,0,s*7]);
+ add('wheels',new THREE.CylinderGeometry(3,3,2,40),mat('#6d7479',{metalness:0.5,roughness:0.4}),-14,5,s*14.2,[0,0,s*7],[Math.PI/2,0,0]);
+ add('wheels',new THREE.CylinderGeometry(0.47,0.47,4.4,16),mat('#8d969c',{metalness:0.7,roughness:0.3}),-14,5,s*14.2,[0,0,s*7],[Math.PI/2,0,0]);
+ const pm=()=>mat('#9aa6b0',{metalness:0.55,roughness:0.42});
+ box('plates',4,7.6,0.25,pm(),-14,7.8,s*12.15,[0,0,s*2.5]);
+ box('plates',4,7,0.25,pm(),-14,7.5,s*16.1,[0,0,s*4.5]);
+ box('plates',4,0.25,4.2,pm(),-14,11.1,s*14.12,[0,3,s*3.5]);
+});
+
+const KX=14,KZ=12.4,WY=4.5,steelM=()=>mat('#4a5056',{metalness:0.5,roughness:0.45}),movers=[],armTips={};
+box('steering',5,0.25,25.4,steelM(),15.5,9.875,0,[7,0,0]);
+const pivots={};
+[-1,1].forEach(s=>{
+ const z=s*KZ;
+ box('steering',1.6,3.3,0.5,steelM(),KX,8.1,z,[7,0,0]);
+ add('steering',new THREE.CylinderGeometry(0.4,0.4,3.6,16),mat('#8d969c',{metalness:0.7,roughness:0.3}),KX,5,z,[7,0,0]);
+ const pv=new THREE.Group();pv.position.set(KX,WY,z);pv.userData.base=pv.position.clone();pv.userData.ex=new THREE.Vector3(7,0,0);groups.steering.add(pv);movers.push(pv);pivots[s]=pv;
+ const kid=(geo,m,x,y,zz,rot)=>{const mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,zz);if(rot)mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.id='steering';mesh.userData.child=true;pv.add(mesh);meshes.push(mesh);return mesh;};
+ kid(new THREE.TorusGeometry(3.5,1,18,40),mat('#222628',{roughness:0.9}),0,0,s*2);
+ kid(new THREE.CylinderGeometry(2.4,2.4,1.8,36),mat('#8d969c',{metalness:0.5,roughness:0.4}),0,0,s*2,[Math.PI/2,0,0]);
+ kid(new THREE.CylinderGeometry(0.31,0.31,3,14),mat('#9aa0a5',{metalness:0.7,roughness:0.3}),0,0,s*1.5,[Math.PI/2,0,0]);
+ const dx=-14-KX,dz=0-z,len=Math.hypot(dx,dz),ax=dx/len*3,az=dz/len*3;
+ const arm=kid(new THREE.BoxGeometry(3,0.3,0.5),steelM(),ax/2,1.3,az/2);arm.rotation.y=-Math.atan2(az,ax);
+ const tip=new THREE.Object3D();tip.position.set(ax,1.3,az);pv.add(tip);armTips[s]=tip;
+});
+const rodM=mat('#c9ced2',{metalness:0.7,roughness:0.3});
+const tieRod=box('steering',1,0.35,0.35,rodM,11,5.8,0,[7,0,0]);
+box('servo',3.2,2.4,3.2,mat('#c98a1e',{roughness:0.5}),16.2,8.55,0,[5,0,0]);
+add('servo',new THREE.CylinderGeometry(1.1,1.1,4.2,20),mat('#2a2d30',{metalness:0.4}),16.2,8.55,-3.6,[5,0,0],[Math.PI/2,0,0]);
+add('servo',new THREE.CylinderGeometry(0.4,0.4,1.4,14),mat('#8d969c',{metalness:0.7}),16.2,6.7,0,[5,0,0]);
+const crank=new THREE.Group();crank.position.set(16.2,6.1,0);crank.userData.base=crank.position.clone();crank.userData.ex=new THREE.Vector3(5,0,0);groups.servo.add(crank);movers.push(crank);
+const cm=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.35,0.7),mat('#c98a1e',{roughness:0.5}));cm.position.set(-1.2,0,0);cm.castShadow=true;cm.userData.id='servo';cm.userData.child=true;crank.add(cm);meshes.push(cm);
+const crankTip=new THREE.Object3D();crankTip.position.set(-2.4,0,0);crank.add(crankTip);
+const drag=box('servo',1,0.3,0.3,rodM.clone(),14,6,0,[5,0,0]);
+box('servo',1.8,0.5,1.8,mat('#2c6e49'),12.6,12.15,-4.4,[0,7,0]);
+
+box('battery',9,3.2,6.5,mat('#2e6f8e',{roughness:0.45}),-3,13.45,0,[0,9,0]);
+box('battery',1.2,0.6,1.6,mat('#c9a227'),-8,12.15,0,[0,9,0]);
+add('power',new THREE.CylinderGeometry(1,1,2.2,24),mat('#c98a1e',{roughness:0.5}),-10,12.95,-6.5,[-2,7,-2]);
+box('power',2.2,1,1.3,mat('#d9d9d4'),-10,12.35,-3,[-2,7,-2]);
+
+box('bay',13,3.6,11,mat('#7f9aa8',{transparent:true,opacity:0.28,roughness:0.3,depthWrite:false}),8.5,13.65,0,[0,14,0]);
+const pcb=()=>mat('#2c6e49',{roughness:0.6});
+[-1,1].forEach(s=>{
+ box('ctrl',2.9,0.25,2.2,mat('#b9c2ca',{metalness:0.6}),5,11.98,s*3,[0,7,0]);
+ box('ctrl',2.6,0.3,2,mat('#1b1f22'),5,12.25,s*3,[0,7,0]);
+});
+box('ctrl',2.8,0.3,2.75,mat('#f2f2ee'),12.2,12.05,0,[0,7,0]);
+box('ctrl',0.8,0.25,0.8,mat('#1b1f22'),12.2,12.15,2.1,[0,7,0]);
+box('ctrl',3.4,0.7,2.2,pcb(),8.6,12.2,3.6,[0,7,0]);
+box('ctrl',1.8,0.6,1.2,pcb(),8.6,12.15,-3.6,[0,7,0]);
+
+box('estop',2.4,2,2.4,mat('#f2c230'),-16,12.85,8,[0,10,0]);
+add('estop',new THREE.CylinderGeometry(0.5,0.5,0.6,16),mat('#2a2a2a'),-16,14.15,8,[0,10,0]);
+add('estop',new THREE.CylinderGeometry(1.3,1.1,0.7,28),mat('#e3120b',{roughness:0.35}),-16,14.75,8,[0,10,0]);
+
+add('camera',new THREE.CylinderGeometry(0.4,0.4,5,16),mat('#55606a',{metalness:0.4}),17,14.35,0,[4,8,0]);
+box('camera',1.2,1,1.6,mat('#202427'),17.2,17.3,0,[4,8,0]);
+add('camera',new THREE.CylinderGeometry(0.35,0.35,0.5,16),mat('#0d0f10',{metalness:0.6,roughness:0.2}),17.95,17.3,0,[4,8,0],[0,0,Math.PI/2]);
+
+const views={iso:[46,34,48],side:[0,12,72],top:[0.01,82,0.01],front:[72,13,0]};
+const setView=v=>{camTo={p:new THREE.Vector3(...views[v]),t:new THREE.Vector3(0,9,0)};document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false'));};
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+const exBtn=document.getElementById('explode');
+exBtn.addEventListener('click',()=>{target=target?0:1;exBtn.setAttribute('aria-pressed',target?'true':'false');});
+const spinBtn=document.getElementById('spin');
+spinBtn.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;spinBtn.setAttribute('aria-pressed',controls.autoRotate?'true':'false');});
+
+const red=new THREE.Color('#e3120b');
+const choose=id=>{
+ sel=sel===id?null:id;
+ meshes.forEach(m=>{m.material.emissive=m.userData.id===sel?red:new THREE.Color(0);m.material.emissiveIntensity=m.userData.id===sel?0.55:0;});
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel?'true':'false'));
+ const p=parts.find(x=>x.id===sel);
+ document.getElementById('i-name').textContent=p?p.name:'Pick a part';
+ document.getElementById('i-spec').textContent=p?p.spec:'Each part in the list lights up in red on the model. Exploded view pulls the layers apart so you can see how they stack.';
+ document.getElementById('i-meta').textContent=p?`${p.phase} · ${p.meta}`:'';
+};
+listEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.id);});
+
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ const r=renderer.domElement.getBoundingClientRect();
+ ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ ray.setFromCamera(ptr,camera);
+ const hit=ray.intersectObjects(meshes,false).find(h=>h.object.userData.id!=='bay'||ray.intersectObjects(meshes).length===1);
+ if(hit)choose(hit.object.userData.id);
+});
+
+const bgEl=document.getElementById('scenebg');
+const syncBg=()=>{renderer.setClearColor(new THREE.Color(getComputedStyle(bgEl).backgroundColor||'#e9f0f3'));};
+syncBg();
+const themeObs=new MutationObserver(syncBg);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',syncBg);
+
+const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;if(w<520){camera.fov=44;}else{camera.fov=36;}camera.updateProjectionMatrix();};
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steerBtn=document.getElementById('steer');let steerOn=false,steerT=0,steerA=0;
+steerBtn.addEventListener('click',()=>{steerOn=!steerOn;steerBtn.setAttribute('aria-pressed',steerOn?'true':'false');});
+const L=28,T=2*KZ,MAX=0.55,pA=new THREE.Vector3(),pB=new THREE.Vector3(),gInv=new THREE.Matrix4();
+const linkBetween=(mesh,a,b)=>{gInv.copy(mesh.parent.matrixWorld).invert();const la=a.clone().applyMatrix4(gInv),lb=b.clone().applyMatrix4(gInv);mesh.position.copy(la).add(lb).multiplyScalar(0.5);const dx=lb.x-la.x,dy=lb.y-la.y,dz=lb.z-la.z;mesh.scale.set(Math.max(0.01,Math.hypot(dx,dy,dz)),1,1);mesh.rotation.set(0,-Math.atan2(dz,dx),Math.atan2(dy,Math.hypot(dx,dz)));};
+const tick=()=>{
+ exploded+= (target-exploded)*(reduce?1:0.09);
+ meshes.forEach(m=>{if(m.userData.child)return;m.position.copy(m.userData.base).addScaledVector(m.userData.ex,exploded);});
+ movers.forEach(o=>{o.position.copy(o.userData.base).addScaledVector(o.userData.ex,exploded);});
+ if(steerOn){steerT+=reduce?0:0.018;steerA=reduce?MAX*0.8:MAX*Math.sin(steerT);}else{steerA*=0.9;}
+ const d=steerA,ad=Math.abs(d);
+ let inner=0,outer=0;
+ if(ad>0.002){const R=L/Math.tan(ad);inner=Math.atan(L/(R-T/2));outer=Math.atan(L/(R+T/2));}
+ const sg=Math.sign(d);
+ pivots[-1].rotation.y=sg>0?inner:-outer;
+ pivots[1].rotation.y=sg>0?outer:-inner;
+ crank.rotation.y=d*1.1;
+ scene.updateMatrixWorld();
+ armTips[-1].getWorldPosition(pA);armTips[1].getWorldPosition(pB);linkBetween(tieRod,pA,pB);
+ const mid=pA.clone().add(pB).multiplyScalar(0.5);crankTip.getWorldPosition(pB);linkBetween(drag,pB,mid);
+ if(camTo){const k=reduce?1:0.1;camera.position.lerp(camTo.p,k);controls.target.lerp(camTo.t,k);if(camera.position.distanceTo(camTo.p)<0.2)camTo=null;}
+ controls.update();
+ renderer.render(scene,camera);
+ requestAnimationFrame(tick);
+};
+tick();
+}catch(e){console.error(e);if(renderer&&renderer.domElement)renderer.domElement.style.display='none';fail(e.message);}
+}
+}
+</script>
+</body>
+</html>
