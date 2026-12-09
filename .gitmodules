@@ -1,0 +1,8 @@
+[submodule "lib/cmsis-device-g4"]
+	path = lib/cmsis-device-g4
+	url = https://github.com/STMicroelectronics/cmsis-device-g4.git
+	shallow = true
+[submodule "lib/cmsis-core"]
+	path = lib/cmsis-core
+	url = https://github.com/STMicroelectronics/cmsis-core.git
+	shallow = true

@@ -1,0 +1,9 @@
+# clangd reads build flags from compile_commands.json (`make compile_commands.json`).
+# It also needs to ask the cross-compiler for its system headers: start clangd with
+#   --query-driver=/opt/st/**/arm-none-eabi-gcc
+# (already set for VS Code in .vscode/settings.json).
+CompileFlags:
+  # GCC-only flags clang warns about.
+  Remove: [-fno-common, -Wdouble-promotion]
+Diagnostics:
+  UnusedIncludes: Strict

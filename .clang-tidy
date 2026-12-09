@@ -1,0 +1,33 @@
+# Static analysis for our own sources (src/). clangd reads this file too,
+# so these warnings show up in the editor while you type.
+#
+# Disabled checks and why:
+#   readability-magic-numbers / cppcoreguidelines-*: register bit values are everywhere
+#   bugprone-reserved-identifier, cert-dcl37-c, cert-dcl51-cpp: CMSIS and newlib
+#       syscalls (_write, _sbrk, __IO) use reserved names by design
+#   performance-no-int-to-ptr: peripherals live at fixed addresses
+#   misc-include-cleaner: noisy with the stm32g4xx.h umbrella header
+#   bugprone-easily-swappable-parameters, readability-identifier-length: too opinionated
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -cert-dcl37-c,
+  -cert-dcl51-cpp,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-avoid-unconditional-preprocessor-if,
+  -performance-no-int-to-ptr,
+  -misc-include-cleaner,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/src/.*'
+CheckOptions:
+  readability-function-cognitive-complexity.Threshold: 30
