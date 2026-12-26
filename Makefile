@@ -2,6 +2,8 @@
 #
 #   make                 build build/firmware.elf, .bin and .hex
 #   make flash           program over ST-LINK (STM32_Programmer_CLI)
+#   make flash-can       CAN wiring test, with 'make -C esc1 flash-can' on the ESC1
+#   make flash-drive     set the motor speed over CAN, with 'make -C esc1 flash-drive'
 #   make size            section sizes
 #   make format          clang-format every source file in place
 #   make format-check    fail if any file needs formatting (used by CI)
@@ -36,8 +38,8 @@ ASMS := $(DEVICE_DIR)/Source/Templates/gcc/startup_stm32g474xx.s
 LDSCRIPT := linker/STM32G474RETx_FLASH.ld
 
 # Files we own and keep formatted. Vendor code under lib/ is left alone.
-FORMAT_FILES := $(wildcard src/*.c src/*.h)
-LINT_SRCS    := $(wildcard src/*.c)
+FORMAT_FILES := $(wildcard src/*.c src/*.h apps/*.c)
+LINT_SRCS    := $(wildcard src/*.c apps/*.c)
 
 MCU     := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 DEFS    := -DSTM32G474xx
@@ -53,7 +55,7 @@ LDFLAGS := $(MCU) -T$(LDSCRIPT) --specs=nano.specs --specs=nosys.specs \
 
 OBJS := $(addprefix $(BUILD)/,$(SRCS:.c=.o) $(ASMS:.s=.o))
 
-.PHONY: all flash size format format-check tidy cppcheck lint clean
+.PHONY: all flash flash-can flash-drive size format format-check tidy cppcheck lint clean
 
 all: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).bin $(BUILD)/$(TARGET).hex
 
@@ -81,6 +83,16 @@ $(BUILD)/%.hex: $(BUILD)/%.elf
 
 flash: $(BUILD)/$(TARGET).elf
 	$(PROGRAMMER) -c port=SWD -w $< -v -rst
+
+# Test programs in apps/ replace main.c and share the drivers in src/.
+$(BUILD)/can_test.elf $(BUILD)/drive.elf: $(BUILD)/%.elf: $(BUILD)/apps/%.o $(filter-out $(BUILD)/src/main.o,$(OBJS)) $(LDSCRIPT)
+	$(CC) $(filter %.o,$^) $(LDFLAGS) -o $@
+
+flash-can: $(BUILD)/can_test.elf
+	esc1/tools/flash.sh $< nucleo
+
+flash-drive: $(BUILD)/drive.elf
+	esc1/tools/flash.sh $< nucleo
 
 size: $(BUILD)/$(TARGET).elf
 	$(SIZE) -A $<
@@ -125,4 +137,4 @@ compile_commands.json: Makefile
 clean:
 	rm -rf $(BUILD)
 
--include $(OBJS:.o=.d)
+-include $(OBJS:.o=.d) $(BUILD)/apps/can_test.d $(BUILD)/apps/drive.d

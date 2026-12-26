@@ -4,7 +4,7 @@
  */
 #include "clock.h"
 
-#include "stm32g474xx.h"
+#include "stm32g4xx.h"
 
 /** Incremented by SysTick_Handler every millisecond. */
 static volatile uint32_t s_millis;

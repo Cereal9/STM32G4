@@ -48,3 +48,13 @@ void uart_write(const char *buf, size_t len)
         uart_putc(buf[i]);
     }
 }
+
+bool uart_getc(char *c)
+{
+    LPUART1->ICR = USART_ICR_ORECF; /* a byte lost while printing must not block the next */
+    if ((LPUART1->ISR & USART_ISR_RXNE_RXFNE) == 0U) {
+        return false;
+    }
+    *c = (char)LPUART1->RDR;
+    return true;
+}

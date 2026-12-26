@@ -8,6 +8,7 @@
 #ifndef UART_H
 #define UART_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -22,5 +23,8 @@ void uart_putc(char c);
 
 /** @brief Send @p len bytes, translating "\n" to "\r\n" for terminals. */
 void uart_write(const char *buf, size_t len);
+
+/** @brief Take one received byte. False if none is waiting. */
+bool uart_getc(char *c);
 
 #endif /* UART_H */

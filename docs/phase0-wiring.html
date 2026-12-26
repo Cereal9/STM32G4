@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 0 bench wiring</title>
+<meta name="claude:search" content="A bench wiring diagram for a motor control test setup: a NUCLEO-G474RE and a B-G431B-ESC1 joined by two CAN transceiver boards, with a gimbal motor, bench power supply and laptop. It reads like an engineering hookup drawing with labeled pins, followed by a wire list and pre-power checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e8e9eb);--mute:light-dark(#5a5f66,#9aa0a7);--panel:light-dark(#ffffff,#1e2023);--rule:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--pwr:light-dark(#c4161c,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px max(3vw,16px) 48px}
+h1{font:600 clamp(30px,4vw,46px)/1.05 Geist,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:22px;margin:36px 0 10px}
+p{max-width:70ch;margin:0 0 12px}.mute{color:var(--mute)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px;margin-top:18px}
+svg{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.b rect{fill:var(--panel);stroke:currentColor;stroke-width:1.2}
+.b.key rect{stroke-width:2.4}
+.b.later rect{stroke-dasharray:5 4}
+.t{font:600 14px Geist,sans-serif;fill:currentColor;text-anchor:middle}
+.s{font:400 11.5px Geist,sans-serif;fill:var(--mute);text-anchor:middle}
+.pin{font:500 11px Geist,sans-serif;fill:currentColor}
+.tag{font:600 11px Geist,sans-serif;fill:var(--acc);text-anchor:middle}
+.l{font:500 11px Geist,sans-serif;fill:currentColor}
+.lm{font:400 11px Geist,sans-serif;fill:var(--mute)}
+polyline,line{fill:none;stroke:currentColor;stroke-width:1.5}
+.can{stroke:var(--acc);stroke-width:3}
+.pw{stroke:var(--pwr);stroke-width:2.2}
+.gnd{stroke-width:2.2}
+.usb{stroke-dasharray:7 4}
+.tbd{stroke-dasharray:6 4}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:28px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:8px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td:first-child{font-weight:600}
+ol{padding-left:22px;max-width:75ch}li{margin-bottom:8px}
+b.w{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><main>
+<h1>Phase 0 bench wiring</h1>
+<p class="mute">How the Nucleo, the ESC1, one CAN Pal, the gimbal motor and the bench supply connect for Phase 0. The Nucleo sends speed commands over CAN, and the ESC1 runs FOC on the motor. The ESC1 has its own CAN transceiver on its J1 pads, so one CAN Pal on the Nucleo is enough. Wire it in the three steps below, testing after each one. Nucleo pins are from the STM32G474 datasheet, ESC1 pads from UM2516 Rev 4.</p>
+
+<figure style="margin:0"><div class="scroll"><svg viewBox="0 0 1200 600" role="img" aria-label="Wiring diagram: a laptop connects over USB to the Nucleo and to the ESC1's ST-LINK section. Nucleo PA12 and PA11 go to TX and RX on a CAN Pal. The CAN Pal's H, ground and L terminals run to the ESC1's J1 CAN pads, which have a transceiver on board. A 12 volt bench supply with a 0.5 amp limit powers the ESC1 through J5 and J6, and its J7 U, V and W pads drive the gimbal motor. The motor's AS5600 encoder connects over I2C to the ESC1's J8 B+ and Z+ pads and runs from 3.3 volts.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+
+<polyline class="usb" points="530,76 530,112 160,112 160,150" marker-end="url(#ah)"/>
+<polyline class="usb" points="670,76 670,112 1040,112 1040,150" marker-end="url(#ah)"/>
+<text class="l" x="345" y="104" text-anchor="middle">USB: flash + serial console</text>
+<text class="l" x="855" y="104" text-anchor="middle">USB to the ST-LINK section</text>
+
+<line x1="280" y1="200" x2="380" y2="200" marker-end="url(#ah)"/>
+<line x1="380" y1="230" x2="280" y2="230" marker-end="url(#ah)"/>
+<line class="pw" x1="280" y1="260" x2="380" y2="260"/>
+<line class="gnd" x1="280" y1="290" x2="380" y2="290"/>
+<polyline class="gnd" points="330,290 330,320 380,320"/>
+
+<line class="can" x1="530" y1="215" x2="920" y2="215"/>
+<line class="gnd" x1="530" y1="245" x2="920" y2="245"/>
+<line class="can" x1="530" y1="275" x2="920" y2="275"/>
+<text class="l" x="725" y="207" text-anchor="middle">CAN H</text>
+<text class="l" x="725" y="237" text-anchor="middle">GND</text>
+<text class="l" x="725" y="297" text-anchor="middle">CAN L</text>
+<text class="lm" x="725" y="160" text-anchor="middle">H and L twisted together, 1 Mbit/s</text>
+<text class="lm" x="725" y="175" text-anchor="middle">Pal termination switch ON, ESC1 termination ON in firmware</text>
+
+<polyline class="pw" points="720,470 720,425 960,425 960,380" marker-end="url(#ah)"/>
+<text class="l" x="840" y="417" text-anchor="middle">J5/J6: V+ and GND</text>
+
+<line x1="1040" y1="380" x2="1040" y2="470"/><line x1="1070" y1="380" x2="1070" y2="470"/><line x1="1100" y1="380" x2="1100" y2="470"/>
+<text class="l" x="1040" y="430" text-anchor="end" dx="-5">U</text><text class="l" x="1070" y="430" dx="5">V</text><text class="l" x="1100" y="430" dx="5">W</text>
+<text class="lm" x="1070" y="455" text-anchor="middle" dx="52">J7</text>
+
+<polyline class="tbd" points="1160,525 1186,525 1186,340 1160,340" marker-end="url(#ah)"/>
+
+<g class="b"><rect x="470" y="20" width="260" height="56" rx="4"/><text class="t" x="600" y="44">Linux laptop</text><text class="s" x="600" y="61">make flash, picocom /dev/ttyACM*</text></g>
+
+<g class="b key"><rect x="40" y="150" width="240" height="230" rx="4"/></g>
+<text class="t" x="120" y="185">NUCLEO-G474RE</text><text class="s" x="120" y="202">CAN master</text>
+<text class="pin" x="272" y="204" text-anchor="end">PA12 FDCAN1_TX</text>
+<text class="pin" x="272" y="234" text-anchor="end">PA11 FDCAN1_RX</text>
+<text class="pin" x="272" y="264" text-anchor="end">3V3</text>
+<text class="pin" x="272" y="294" text-anchor="end">GND</text>
+<text class="s" x="160" y="370">LPUART1 → ST-LINK serial</text>
+
+<g class="b"><rect x="380" y="180" width="150" height="160" rx="4"/></g>
+<text class="t" x="455" y="168">CAN Pal</text>
+<text class="pin" x="388" y="204">TX</text><text class="pin" x="388" y="234">RX</text><text class="pin" x="388" y="264">Vcc</text><text class="pin" x="388" y="294">GND</text><text class="pin" x="388" y="324">SLNT</text>
+<text class="pin" x="522" y="219" text-anchor="end">H</text><text class="pin" x="522" y="249" text-anchor="end">GND</text><text class="pin" x="522" y="279" text-anchor="end">L</text>
+
+<g class="b key"><rect x="920" y="150" width="240" height="230" rx="4"/></g>
+<text class="t" x="1060" y="180">B-G431B-ESC1</text><text class="s" x="1060" y="196">STM32G431, runs FOC</text>
+<text class="pin" x="928" y="219">J1 CAN H</text>
+<text class="pin" x="928" y="249">J1 GND</text>
+<text class="pin" x="928" y="279">J1 CAN L</text>
+<text class="pin" x="928" y="300">J1 5V: leave empty</text>
+<text class="pin" x="1152" y="336" text-anchor="end">J8 B+ SDA, Z+ SCL</text>
+<text class="pin" x="1152" y="352" text-anchor="end">J8 GND. 3V3, not 5V</text>
+<text class="s" x="1080" y="225">On-board CAN</text>
+<text class="s" x="1080" y="240">transceiver</text>
+<text class="s" x="1080" y="262">Keep the ST-LINK</text>
+<text class="s" x="1080" y="277">section attached</text>
+
+<g class="b"><rect x="620" y="470" width="200" height="66" rx="4"/></g>
+<text class="t" x="720" y="496">Bench supply</text><text class="s" x="720" y="514">12V, current limit 0.5A</text>
+
+<g class="b"><rect x="980" y="470" width="180" height="110" rx="4"/></g>
+<text class="t" x="1070" y="500">2804 gimbal motor</text><text class="s" x="1070" y="517">AS5600 encoder built in</text>
+<text class="s" x="1070" y="533">3.3V, I2C</text>
+</svg></div>
+<figcaption><ul class="key">
+<li><i></i>Signal, arrow shows direction</li>
+<li><i style="border-top:3px solid var(--acc)"></i>CAN bus</li>
+<li><i style="border-top:2px solid var(--pwr)"></i>Power</li>
+<li><i style="border-top:2px dashed var(--ink)"></i>USB, or encoder (add last)</li>
+</ul></figcaption></figure>
+
+<h2>Where the ESC1 pads are</h2>
+<p>Bottom side, the one with the square STM32 chip and the word HALL. Hold it with the ST-LINK section at the top and the motor pads on the left.</p>
+<figure style="margin:0"><div class="scroll"><svg viewBox="150 20 900 445" role="img" aria-label="Bottom view of the ESC1 with the ST-LINK section at the top. J1 is on the bottom edge and reads, left to right, GND, CAN L, CAN H, 5V, with 5V nearest the V+ pad. J8 is the vertical column under the word HALL and reads, top to bottom, GND, 5V, Z+, B+, A+.">
+<g class="b key"><rect x="260" y="80" width="660" height="330" rx="4"/></g>
+<g class="b later"><rect x="260" y="30" width="660" height="50" rx="4"/></g>
+<text class="s" x="590" y="60">ST-LINK section, USB</text>
+<rect x="260" y="110" width="44" height="54" style="fill:none;stroke:currentColor"/><rect x="260" y="215" width="44" height="54" style="fill:none;stroke:currentColor"/><rect x="260" y="320" width="44" height="54" style="fill:none;stroke:currentColor"/>
+<text class="pin" x="312" y="141">OUT1 (U)</text><text class="pin" x="312" y="246">OUT2 (V)</text><text class="pin" x="312" y="351">OUT3 (W)</text>
+<rect x="440" y="170" width="110" height="110" rx="3" style="fill:none;stroke:currentColor"/><text class="s" x="495" y="229">STM32G431</text>
+<rect x="870" y="84" width="50" height="50" style="fill:none;stroke:currentColor;stroke-width:2"/><text class="l" x="928" y="113">V- (J6)</text>
+<rect x="870" y="358" width="50" height="50" style="fill:none;stroke:var(--pwr);stroke-width:2.5"/><text class="l" x="928" y="387">V+ (J5), 12V</text>
+<text class="t" x="835" y="98">HALL (J8)</text><text class="t" x="665" y="366">J1</text><text class="s" x="505" y="398">CAN</text>
+<rect x="536" y="376" width="48" height="34" rx="4" style="fill:none;stroke:currentColor;stroke-width:2.5"/><text class="t" x="560" y="434">GND</text><rect x="606" y="376" width="48" height="34" rx="4" style="fill:none;stroke:var(--acc);stroke-width:2.5"/><text class="t" x="630" y="434">CAN L</text><rect x="676" y="376" width="48" height="34" rx="4" style="fill:none;stroke:var(--acc);stroke-width:2.5"/><text class="t" x="700" y="434">CAN H</text><rect x="746" y="376" width="48" height="34" rx="4" style="fill:none;stroke:var(--pwr);stroke-width:2.5"/><text class="t" x="770" y="434">5V</text><text class="s" x="770" y="450">leave empty</text><rect x="790" y="104" width="34" height="32" rx="3" style="fill:none;stroke:currentColor;stroke-width:2"/><text class="pin" x="780" y="124" text-anchor="end">GND</text><text class="lm" x="740" y="124" text-anchor="end">encoder GND</text><rect x="790" y="149" width="34" height="32" rx="3" style="fill:none;stroke:var(--pwr);stroke-width:2"/><text class="pin" x="780" y="169" text-anchor="end">5V</text><text class="lm" x="740" y="169" text-anchor="end">leave empty</text><rect x="790" y="194" width="34" height="32" rx="3" style="fill:none;stroke:currentColor;stroke-width:2"/><text class="pin" x="780" y="214" text-anchor="end">Z+</text><text class="lm" x="740" y="214" text-anchor="end">encoder SCL</text><rect x="790" y="239" width="34" height="32" rx="3" style="fill:none;stroke:currentColor;stroke-width:2"/><text class="pin" x="780" y="259" text-anchor="end">B+</text><text class="lm" x="740" y="259" text-anchor="end">encoder SDA</text><rect x="790" y="284" width="34" height="32" rx="3" style="fill:none;stroke:currentColor;stroke-width:2"/><text class="pin" x="780" y="304" text-anchor="end">A+</text><text class="lm" x="740" y="304" text-anchor="end">leave empty</text>
+</svg></div></figure>
+<p class="mute" style="margin-top:12px">J1 order is from ST's MB1419 schematic (pin 1 is 5V, 2 CAN H, 3 CAN L, 4 GND). Which end is pin 1 is read from the board photo, so confirm it: with the power off, the GND end beeps against V-.</p>
+
+<h2>Wire list</h2>
+<table class="stack"><thead><tr><th>Step</th><th>From</th><th>To</th><th>Notes</th></tr></thead><tbody id="wires"></tbody></table>
+
+<h2>Before you switch anything on</h2>
+<ol>
+<li><b class="w">TX goes to TX, not crossed.</b> The Nucleo's FDCAN TX drives the CAN Pal's TX input. This is the opposite of UART, where TX goes to RX.</li>
+<li><b class="w">H to H, L to L, ground to ground.</b> The CAN Pal's screw terminal reads L, ground, H. Run those three wires to J1 on the ESC1, and twist H and L together.</li>
+<li><b class="w">Terminate both ends.</b> Set the CAN Pal's termination switch to ON. The ESC1's 120 ohm resistor is switched by firmware on its CAN_TERM pin (PC14), so your ESC1 code has to turn it on. Its CAN_SHDN pin (PC11) must be driven low to turn the transceiver on. With all power off and the ESC1's resistor not yet on, a multimeter across H and L reads about 120 ohm. Once both are on, it reads about 60.</li>
+<li><b class="w">Leave J1's 5V pad open.</b> It's an input for powering the ESC1 from the CAN bus, not an output.</li>
+<li><b class="w">Power the CAN Pal from 3.3V.</b> Vcc takes the microcontroller's logic level, and the board makes its own 5V. Wire SLNT to GND so the Pal stays in normal mode.</li>
+<li><b class="w">The encoder is 3.3V. Do not use J8's 5V pad.</b> DFRobot lists the AS5600 board at 3.3V, with I2C as its default output. On the ESC1, SDA goes to J8 B+ (PB7) and SCL to J8 Z+ (PB8), with GND to J8 GND. Take 3.3V from J4, the four small pads beside V- on the opposite side of the board. Counting away from V-, they are GND, 3.3V, SWCLK, SWDIO. Before connecting, the first should beep against V- with the power off, and the second should read 3.3V with USB plugged in. The schematic shows both signals pulled up to 3.3V. Z+ sits right next to the 5V pad, so check for a solder bridge before powering up.</li>
+<li><b class="w">Power the ESC1 from the bench supply.</b> Set 12V and 0.5A before connecting to J5/J6, and check polarity twice. Never connect the supply to a 5V pad.</li>
+<li><b class="w">Two serial ports.</b> Both boards show up as <code>/dev/ttyACM*</code>. Which number each gets depends on which you plug in first.</li>
+</ol>
+</main>
+<script>{
+const w=[
+["1. Spin the motor","Laptop USB","ESC1 ST-LINK section","Flash, debug and serial"],
+["1. Spin the motor","Motor's 3-wire cable (no labels)","ESC1 J7 U, V, W","Any order. Order only changes direction"],
+["1. Spin the motor","Bench supply + and −","ESC1 J5/J6 V+ and GND","12V, 0.5A limit"],
+["2. Add CAN","Laptop USB","Nucleo ST-LINK (CN1)","Flash and serial, 115200 8N1"],
+["2. Add CAN","Nucleo PA12 (CN10 pin 12)","CAN Pal TX","FDCAN1_TX, AF9"],
+["2. Add CAN","Nucleo PA11 (CN10 pin 14)","CAN Pal RX","FDCAN1_RX, AF9"],
+["2. Add CAN","Nucleo 3V3","CAN Pal Vcc","Not 5V"],
+["2. Add CAN","Nucleo GND","CAN Pal GND and SLNT","Two wires"],
+["2. Add CAN","CAN Pal H, GND, L","ESC1 J1 CAN H, GND, CAN L","J1 reads GND, L, H, 5V. Twist H and L. Leave 5V empty"],
+["3. Add the encoder","AS5600 SDA","ESC1 J8 B+ (PB7)","I2C, pulled up to 3.3V on the board"],
+["3. Add the encoder","AS5600 SCL","ESC1 J8 Z+ (PB8)","I2C, pulled up to 3.3V on the board"],
+["3. Add the encoder","AS5600 GND","ESC1 J8 GND",""],
+["3. Add the encoder","AS5600 VCC","ESC1 J4, 2nd small pad from V-","3.3V, on the other side of the board from J8. Never J8 5V"]];
+const e=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('wires').innerHTML=w.map(r=>'<tr>'+r.map(c=>'<td>'+e(c)+'</td>').join('')+'</tr>').join('');
+}</script>
+</body></html>
