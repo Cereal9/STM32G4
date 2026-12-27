@@ -20,7 +20,7 @@ The live model is the source of truth. Re-export these files when it changes.
 | Item | Value |
 | --- | --- |
 | Wheelbase | 28 in |
-| Front kingpin spacing | 27.5 in |
+| Front kingpin spacing | 28 in |
 | Rear tires | 10 in, 60/70-6.5, one hub motor each |
 | Steering lock | -18 to +25 degrees at the right wheel |
 | Steering | Wiper motor through a BTS7960, angle from an AS5600 over I2C |
