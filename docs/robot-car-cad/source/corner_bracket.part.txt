@@ -1,0 +1,19 @@
+partdown 3
+part "Corner bracket (20 series)" {
+  material "Cast aluminum" (density: 2700 kg/m3)
+  color "#9ba4ab"
+  bought
+  designation "2020-series cast corner bracket, from the 20-set kit"
+  sketch side on xz { l = polygon([[0, 0], [20 mm, 0], [20 mm, 3 mm], [3 mm, 3 mm], [3 mm, 20 mm], [0, 20 mm]]) }
+  legs = extrude(side, 17 mm, both: true)
+  sketch web_side on xz(6.5 mm) { web = polygon([[0, 0], [20 mm, 0], [20 mm, 3 mm], [3 mm, 20 mm], [0, 20 mm]]) }
+  web_front = extrude(web_side, 2 mm)
+  web_back = mirror(web_front, across: xz)
+  hole_a = hole(place(origin: [11 mm, 0, 3 mm], z: [0, 0, 1]), at: [0, 0], d: 5.5 mm, depth: 4 mm)
+  hole_b = hole(place(origin: [3 mm, 0, 11 mm], z: [1, 0, 0]), at: [0, 0], d: 5.5 mm, depth: 4 mm)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame a_top = place(origin: [11 mm, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame a_under = place(origin: [11 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame b_top = place(origin: [3 mm, 0, 11 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame b_under = place(origin: [0, 0, 11 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

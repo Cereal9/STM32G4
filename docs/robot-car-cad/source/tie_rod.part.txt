@@ -1,0 +1,25 @@
+partdown 3
+part "Tie rod with rod ends" {
+  material "6061-T6"
+  color "#c9ced2"
+  bought
+  designation "5/16-24 tie rod, {length:in} between joint centers"
+  // rough: adjust the rod ends for toe once the wheels are on.
+  param length = 24.4737 inch in 20 inch..28 inch "Between joint centers"
+  sketch hex_plan on yz { bar = ngon(6, across: 0.5 inch) }
+  bar = extrude(hex_plan, length - 3.4 inch, both: true)
+  sketch stud_plan on yz { stud = circle(d: 0.3125 inch) }
+  studs = extrude(stud_plan, length - 0.6 inch, both: true)
+  sketch jam_plan on yz { jam = ngon(6, across: 0.56 inch) }
+  jam_nuts = extrude(jam_plan, length - 2.9 inch, both: true)
+  sketch eye_plan on xy(-0.17 inch) { eyes = circle(d: 0.875 inch, center: [length / 2, 0]) + circle(d: 0.875 inch, center: [-length / 2, 0]) }
+  // The ball joints let the wheels steer without binding.
+  eyes = extrude(eye_plan, 0.34 inch)
+  bolt_holes = hole(place(origin: [0, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0]), at: [[length / 2, 0], [-length / 2, 0]], d: 0.32 inch)
+  color eyes "#d1b25f"
+  frame clamp_at = place(origin: [70 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_under = place(origin: [length / 2, 0, -0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_under = place(origin: [-length / 2, 0, -0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_top = place(origin: [length / 2, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_top = place(origin: [-length / 2, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+}

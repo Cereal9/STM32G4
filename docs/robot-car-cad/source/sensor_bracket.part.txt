@@ -1,0 +1,20 @@
+partdown 3
+part "Angle sensor bracket" {
+  material "PETG"
+  color "#d9772f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  sketch side on yz { c = polygon([[-50 mm, 0], [-30 mm, 0], [-30 mm, -4 mm], [-45 mm, -4 mm], [-45 mm, -32.41 mm], [13 mm, -32.41 mm], [13 mm, -36.41 mm], [-50 mm, -36.41 mm]]) }
+  // Holds the sensor right under the end of the motor shaft, about 1 mm from its magnet.
+  arm = extrude(side, 26 mm, both: true)
+  sketch flange_plan on xy { flange = rect(52 mm, 20 mm, center: [0, -40 mm], corner: 3 mm) }
+  // Wider than the shelf, so a hex key reaches both screws from below.
+  flange = extrude(flange_plan, 4 mm, down: true)
+  screws = hole(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [[-19 mm, -40 mm], [19 mm, -40 mm]], d: 3.4 mm, depth: 5 mm)
+  sketch pilot_plan on xy(-32.41 mm) { pilots = circle(d: 1.7 mm, center: [-8.5 mm, -8.5 mm]) + circle(d: 1.7 mm, center: [8.5 mm, 8.5 mm]) }
+  pilots = cut(pilot_plan, depth: 5 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, -32.41 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame under0 = place(origin: [-19 mm, -40 mm, -4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame under1 = place(origin: [19 mm, -40 mm, -4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

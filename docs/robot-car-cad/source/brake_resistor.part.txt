@@ -1,0 +1,24 @@
+partdown 3
+part "Brake resistor, 2 ohm 50 W" {
+  material "6061-T6"
+  color "#c79a3a"
+  bought
+  designation "2 ohm 50 W, comes with each ODrive S1"
+  sketch foot_plan on xy(0 mm) { shape = rect(34 mm, 30 mm, center: [0 mm, 0 mm]) }
+  foot = extrude(foot_plan, 2.5 mm)
+  // A 2 ohm 50 W resistor. It gets hot, so it bolts to metal.
+  sketch body_plan on xy(0 mm) { shape = rect(50 mm, 16 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  body = extrude(body_plan, 15 mm)
+  sketch ribs_plan on xy(3 mm) { shape = rect(4 mm, 18 mm, center: [-15 mm, 0 mm]) + rect(4 mm, 18 mm, center: [-5 mm, 0 mm]) + rect(4 mm, 18 mm, center: [5 mm, 0 mm]) + rect(4 mm, 18 mm, center: [15 mm, 0 mm]) }
+  ribs = extrude(ribs_plan, 10 mm)
+  sketch tabs_plan on xy(6 mm) { shape = rect(8 mm, 4 mm, center: [-28 mm, 0 mm]) + rect(8 mm, 4 mm, center: [28 mm, 0 mm]) }
+  tabs = extrude(tabs_plan, 1 mm)
+  color tabs "#c8ccd0"
+  sketch holes_plan on xy(2.5 mm) { shape = circle(d: 3.3 mm, center: [-13 mm, -12 mm]) + circle(d: 3.3 mm, center: [-13 mm, 12 mm]) + circle(d: 3.3 mm, center: [13 mm, -12 mm]) + circle(d: 3.3 mm, center: [13 mm, 12 mm]) }
+  holes = cut(holes_plan, depth: 3.5 mm)
+  frame fix0 = place(origin: [-13 mm, -12 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [-13 mm, 12 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [13 mm, -12 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [13 mm, 12 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

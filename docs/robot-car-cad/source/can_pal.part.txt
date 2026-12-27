@@ -1,0 +1,23 @@
+partdown 3
+part "CAN transceiver (CAN Pal)" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#20262c"
+  bought
+  designation "Adafruit 5708, TJA1051T/3"
+  sketch board_plan on xy(0 mm) { shape = rect(25.4 mm, 17.8 mm, center: [0 mm, 0 mm], corner: 2.5 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch header_plan on xy(1.6 mm) { shape = rect(17.8 mm, 2.5 mm, center: [0 mm, 6.8 mm]) }
+  header = extrude(header_plan, 8.4 mm)
+  color header "#23272b"
+  sketch terminal_plan on xy(1.6 mm) { shape = rect(11 mm, 7 mm, center: [0 mm, -4.5 mm]) }
+  terminal = extrude(terminal_plan, 8.0 mm)
+  color terminal "#2f7fc1"
+  sketch chip_plan on xy(1.6 mm) { shape = rect(5 mm, 4 mm, center: [0 mm, 2.6 mm]) }
+  chip = extrude(chip_plan, 1.5 mm)
+  color chip "#0f1113"
+  sketch holes_plan on xy(1.6 mm) { shape = circle(d: 2.8 mm, center: [-10.2 mm, -6.4 mm]) + circle(d: 2.8 mm, center: [10.2 mm, -6.4 mm]) }
+  holes = cut(holes_plan, depth: 2.6 mm)
+  frame fix0 = place(origin: [-10.2 mm, -6.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [10.2 mm, -6.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

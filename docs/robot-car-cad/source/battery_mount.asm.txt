@@ -1,0 +1,15 @@
+partdown 3
+assembly "Battery on its metal tray" {
+  use tray = part("battery_tray.part")
+  use pack = part("battery.part")
+  use rails = part("battery_side.part", copies: 2)
+  use stops = part("battery_stop.part", copies: 2)
+  use straps = part("battery_strap.part", copies: 2)
+  joint j1 = fixed(tray.top, pack.seat, same_way: true)
+  joint j2 = fixed(tray.rail_r, rails[0].seat, same_way: true)
+  joint j3 = fixed(tray.rail_l, rails[1].seat, same_way: true)
+  joint j4 = fixed(tray.stop_b, stops[0].seat, same_way: true)
+  joint j5 = fixed(tray.stop_f, stops[1].seat, same_way: true)
+  joint j6 = fixed(tray.strap_f, straps[0].seat, same_way: true)
+  joint j7 = fixed(tray.strap_b, straps[1].seat, same_way: true)
+}

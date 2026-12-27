@@ -1,0 +1,18 @@
+partdown 3
+part "Steering crank" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by waterjet
+  param reach = 101.6 mm in 80 mm..120 mm "Hole to hole"
+  sketch plan on xy { arm = slot(from: [0, 0], to: [0, reach], width: 28 mm, end_width: 22 mm) }
+  // why: as long as the spindle arms, so the crank turns about as far as the front wheels.
+  arm = extrude(plan, 0.25 inch)
+  hub_hole = hole(arm.top, at: [0, 0], d: 10.2 mm)
+  tip_hole = hole(arm.top, at: [0, reach], d: 0.32 inch)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub_under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tip_top = place(origin: [0, reach, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_under = place(origin: [0, reach, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tip_pin = place(origin: [0, reach, -1.5875 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

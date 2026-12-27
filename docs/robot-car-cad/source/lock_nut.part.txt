@@ -1,0 +1,15 @@
+partdown 3
+part "Nylon lock nut" {
+  material "Grade 5 steel" (density: 7850 kg/m3)
+  color "#aab1b7"
+  bought
+  designation "Nylon-insert lock nut, {d:in}"
+  param d = 0.3125 inch in 0.25 inch..0.75 inch "Thread"
+  param across = 0.5 inch in 0.4 inch..1.2 inch "Across the flats"
+  param tall = 0.33 inch in 0.2 inch..1 inch "Height"
+  sketch plan on xy { nut = ngon(6, across: across) - circle(d: d + 0.01 inch) }
+  body = extrude(plan, tall * 0.75)
+  sketch collar_plan on xy { collar = circle(d: across * 0.95) - circle(d: d + 0.01 inch) }
+  collar = extrude(collar_plan, tall)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T20:45:00Z"
+ },
+ "title": "Robot car base and wheels",
+ "units": "imperial",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Roll the base over concrete and grass"
+  },
+  {
+   "title": "Build it",
+   "about": "Cut list, shopping list and steps"
+  },
+  {
+   "title": "Simulate impact",
+   "about": "Hit a curb with one front wheel"
+  },
+  {
+   "title": "Check steering",
+   "about": "Turning circle and tire clearance"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-27T21:17:52.099Z"}
+}

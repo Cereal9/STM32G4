@@ -1,0 +1,15 @@
+partdown 3
+part "Front brace" {
+  material "1018 steel"
+  color "#d9702b"
+  designation "1/4 x 1-1/4 in steel flat bar"
+  made by saw then bend then drill then coat
+  sketch bent on xz(14 inch) { strap = round(stroke([[11.875 inch, 3.8 inch], [11.875 inch, 4.85 inch], [8.65 inch, 9.625 inch], [6.6 inch, 9.625 inch]], width: 0.25 inch), 0.1 inch) }
+  // Runs from the bottom of the drop plate up to the steel front plate.
+  strap = extrude(bent, 1.25 inch, both: true)
+  low = hole(place(origin: [11.75 inch, -14 inch, 4.34 inch], z: [-1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 0.406 inch, depth: 0.3 inch)
+  high = hole(place(origin: [0, -14 inch, 9.5 inch], z: [0, 0, -1], x: [1, 0, 0]), at: [[7.1 inch, 0], [7.9 inch, 0]], d: 0.344 inch, depth: 0.3 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_in = place(origin: [11.75 inch, -14 inch, 4.34 inch], z: [-1, 0, 0], x: [0, 1, 0])
+  frame high_under = axis(high, at: strap.bottom.near([7.5 inch, -13.6 inch, 9.5 inch]))
+}

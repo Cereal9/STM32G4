@@ -1,0 +1,19 @@
+partdown 3
+part "Hub motor axle (fixed, with flats)" {
+  material "1045 steel" (density: 7850 kg/m3)
+  color "#9aa2a8"
+  bought
+  designation "Part of the hub motor"
+  // rough: M12 with 10 mm flats is typical for this motor. The gap and the length are guesses until you measure one.
+  param gap = 3.73 inch in 2.6 inch..5 inch "Gap between the plates"
+  param length = 5.4 inch in 4 inch..7 inch "Axle length"
+  param d = 12 mm in 10 mm..16 mm "Axle diameter"
+  param flat = 10 mm in 8 mm..14 mm "Across the flats"
+  sketch core_plan on yz { core = circle(d: 20 mm) }
+  core = extrude(core_plan, gap, both: true)
+  sketch end_plan on yz { ends = circle(d: d) & rect(d + 1 mm, flat) }
+  // The flats sit in the plates and stop the axle from turning.
+  ends = extrude(end_plan, length, both: true)
+  end_rims = chamfer(edges(ends.start + ends.end), 0.5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

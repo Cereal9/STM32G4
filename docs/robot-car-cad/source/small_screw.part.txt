@@ -1,0 +1,16 @@
+partdown 3
+part "Machine screw" {
+  material "304 stainless"
+  color "#80888f"
+  bought
+  designation "M{d:mm} x {length:mm} button-head screw"
+  param d = 3 mm in 2 mm..6 mm "Thread"
+  param length = 8 mm in 4 mm..40 mm "Length"
+  sketch head_plan on xy { head = circle(d: 1.9 * d) }
+  head = extrude(head_plan, 0.75 * d)
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch key_plan on head.end { key = ngon(6, across: 0.6 * d) }
+  key = cut(key_plan, depth: 0.4 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

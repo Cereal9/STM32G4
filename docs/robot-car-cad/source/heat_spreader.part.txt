@@ -1,0 +1,21 @@
+partdown 3
+part "ODrive S1 heat spreader plate" {
+  material "6061-T6"
+  color "#c3cad0"
+  bought
+  designation "Heat spreader plate for ODrive S1"
+  // Spreads the drive heat into the electronics plate.
+  sketch body_plan on xy(0 mm) { shape = rect(70 mm, 70 mm, center: [0 mm, 0 mm], corner: 3 mm) }
+  body = extrude(body_plan, 3 mm)
+  sketch corner_holes_plan on xy(3 mm) { shape = circle(d: 3.3 mm, center: [-31 mm, -31 mm]) + circle(d: 3.3 mm, center: [-31 mm, 31 mm]) + circle(d: 3.3 mm, center: [31 mm, -31 mm]) + circle(d: 3.3 mm, center: [31 mm, 31 mm]) }
+  corner_holes = cut(corner_holes_plan, depth: 4 mm)
+  // rough: hole spacing is typical, check it against the plate you get.
+  sketch drive_holes_plan on xy(3 mm) { shape = circle(d: 2.5 mm, center: [-29 mm, -21 mm]) + circle(d: 2.5 mm, center: [-29 mm, 21 mm]) + circle(d: 2.5 mm, center: [29 mm, -21 mm]) + circle(d: 2.5 mm, center: [29 mm, 21 mm]) }
+  drive_holes = cut(drive_holes_plan, depth: 4 mm)
+  frame fix0 = place(origin: [-31 mm, -31 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [-31 mm, 31 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [31 mm, -31 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [31 mm, 31 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Front plate (1/4 in aluminum, 6 x 24)" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by machine
+  or made by waterjet
+  param thick = 0.25 inch in 0.1875 inch..0.375 inch "Thickness"
+  sketch plan on xy { outline = rect(24 inch, 6 inch, center: [0, -15 inch], corner: 0.25 inch) }
+  // why: aluminum instead of steel. Everything on it is bolted, not welded, and it saves about 6 lb.
+  // Lies flat under the rails and keeps the front of the frame square.
+  sheet = extrude(plan, thick)
+  rail_holes = hole(sheet.bottom, at: mirrored([[12 inch - 10 mm, 16.5 inch], [12 inch - 10 mm, 14.75 inch], [12 inch - 10 mm, 12.7 inch]], across: y), d: 5.5 mm)
+  cross_holes = hole(sheet.bottom, at: [[-8 inch, 18 inch - 10 mm], [0, 18 inch - 10 mm], [8 inch, 18 inch - 10 mm]], d: 5.5 mm)
+  brace_holes = hole(sheet.bottom, at: mirrored([[7.1 inch, 14 inch], [7.9 inch, 14 inch]], across: y), d: 0.344 inch)
+  // Hangs the steering motor.
+  motor_holes = hole(sheet.top, at: [[-110.8 mm, -415.215 mm], [3.5 mm, -415.215 mm], [-110.8 mm, -316.79 mm], [3.5 mm, -316.79 mm]], d: 0.344 inch)
+  frame motor_top = axis(motor_holes, at: sheet.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_under = axis(rail_holes + cross_holes, at: sheet.bottom)
+  frame rail_top = axis(rail_holes + cross_holes, at: sheet.top)
+}

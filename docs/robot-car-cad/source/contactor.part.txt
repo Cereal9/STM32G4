@@ -1,0 +1,26 @@
+partdown 3
+part "Main contactor, 100 A, 12V coil" {
+  material "Contactor" (density: 1500 kg/m3)
+  color "#8f989f"
+  bought
+  designation "100 A DC contactor, contacts rated 48V or more, 12V coil"
+  sketch base_plan on xy(0 mm) { shape = rect(40 mm, 84 mm, center: [0 mm, 0 mm], corner: 4 mm) }
+  base = extrude(base_plan, 4 mm)
+  sketch can_plan on xy(0 mm) { shape = circle(d: 60 mm, center: [0 mm, 0 mm]) }
+  can = extrude(can_plan, 66 mm)
+  sketch cap_plan on xy(66 mm) { shape = circle(d: 56 mm, center: [0 mm, 0 mm]) }
+  cap = extrude(cap_plan, 6 mm)
+  color cap "#23272b"
+  // Rubber boots cover the two live studs.
+  sketch stud_boots_plan on xy(72 mm) { shape = rect(16 mm, 20 mm, center: [-14 mm, 0 mm]) + rect(16 mm, 20 mm, center: [14 mm, 0 mm]) }
+  stud_boots = extrude(stud_boots_plan, 14 mm)
+  color stud_boots "#c7402f"
+  sketch coil_tabs_plan on xy(72 mm) { shape = rect(5 mm, 1 mm, center: [-6 mm, 24 mm]) + rect(5 mm, 1 mm, center: [6 mm, 24 mm]) }
+  coil_tabs = extrude(coil_tabs_plan, 7 mm)
+  color coil_tabs "#c8ccd0"
+  sketch holes_plan on xy(4 mm) { shape = circle(d: 3.3 mm, center: [0 mm, -36 mm]) + circle(d: 3.3 mm, center: [0 mm, 36 mm]) }
+  holes = cut(holes_plan, depth: 5 mm)
+  frame fix0 = place(origin: [0 mm, -36 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [0 mm, 36 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

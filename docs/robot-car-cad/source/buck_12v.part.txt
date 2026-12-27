@@ -1,0 +1,23 @@
+partdown 3
+part "36V to 12V buck converter, 10 A" {
+  material "Cast aluminum" (density: 1900 kg/m3)
+  color "#9aa2a9"
+  bought
+  designation "36V to 12V, 10 A, potted case"
+  sketch flange_plan on xy(0 mm) { shape = rect(74 mm, 92 mm, center: [0 mm, 0 mm], corner: 3 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch case_plan on xy(0 mm) { shape = rect(74 mm, 74 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  case = extrude(case_plan, 32 mm)
+  sketch fins_plan on xy(32 mm) { shape = rect(3 mm, 74 mm, center: [-30 mm, 0 mm]) + rect(3 mm, 74 mm, center: [-20 mm, 0 mm]) + rect(3 mm, 74 mm, center: [-10 mm, 0 mm]) + rect(3 mm, 74 mm, center: [0 mm, 0 mm]) + rect(3 mm, 74 mm, center: [10 mm, 0 mm]) + rect(3 mm, 74 mm, center: [20 mm, 0 mm]) + rect(3 mm, 74 mm, center: [30 mm, 0 mm]) }
+  fins = extrude(fins_plan, 3 mm)
+  sketch leads_plan on xy(12 mm) { shape = rect(9 mm, 5 mm, center: [-20 mm, -38 mm]) + rect(9 mm, 5 mm, center: [20 mm, -38 mm]) }
+  leads = extrude(leads_plan, 6 mm)
+  color leads "#23272b"
+  sketch holes_plan on xy(3 mm) { shape = circle(d: 3.3 mm, center: [-28 mm, -41 mm]) + circle(d: 3.3 mm, center: [28 mm, -41 mm]) + circle(d: 3.3 mm, center: [-28 mm, 41 mm]) + circle(d: 3.3 mm, center: [28 mm, 41 mm]) }
+  holes = cut(holes_plan, depth: 4 mm)
+  frame fix0 = place(origin: [-28 mm, -41 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [28 mm, -41 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [-28 mm, 41 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [28 mm, 41 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

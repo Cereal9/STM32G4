@@ -1,0 +1,15 @@
+partdown 3
+part "Battery end stop (1-1/2 in angle)" {
+  material "6061-T6"
+  color "#8f989f"
+  made by saw then drill
+  or made by machine
+  param length = 4.5 inch in 3 inch..5 inch "Length"
+  sketch end_view on yz { angle = polygon([[0, 0], [1.5 inch, 0], [1.5 inch, 0.125 inch], [0.125 inch, 0.125 inch], [0.125 inch, 1.5 inch], [0, 1.5 inch]]) }
+  // Stops the pack sliding when the car brakes or hits something.
+  bar = extrude(end_view, length, both: true)
+  bolts = hole(bar.bottom, at: [[1.3 inch, -0.95 inch], [-1.3 inch, -0.95 inch]], d: 5.5 mm)
+  frame bolt0 = place(origin: [1.3 inch, 0.95 inch, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt1 = place(origin: [-1.3 inch, 0.95 inch, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

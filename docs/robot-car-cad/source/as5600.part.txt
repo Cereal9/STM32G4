@@ -1,0 +1,17 @@
+partdown 3
+part "Steering angle sensor (AS5600)" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#20262c"
+  bought
+  designation "AS5600 magnetic encoder board"
+  sketch board_plan on xy(0 mm) { shape = rect(23 mm, 23 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on xy(1.6 mm) { shape = rect(5 mm, 4 mm, center: [0 mm, 0 mm]) }
+  chip = extrude(chip_plan, 1.5 mm)
+  color chip "#111111"
+  sketch holes_plan on xy(1.6 mm) { shape = circle(d: 2.3 mm, center: [-8.5 mm, -8.5 mm]) + circle(d: 2.3 mm, center: [8.5 mm, 8.5 mm]) }
+  holes = cut(holes_plan, depth: 2.6 mm)
+  frame fix0 = place(origin: [-8.5 mm, -8.5 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [8.5 mm, 8.5 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

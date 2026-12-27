@@ -1,0 +1,15 @@
+partdown 3
+part "Battery hold-down strap, 1 in" {
+  material "Nylon webbing" (density: 1100 kg/m3)
+  color "#23272b"
+  bought
+  designation "1 in cam-buckle or hook-and-loop strap"
+  let half = 69 mm
+  sketch side on xz { band = stroke([[-half - 14 mm, 12 mm], [-half - 0.2 mm, 12 mm], [-half - 0.2 mm, 96.6 mm], [half + 0.2 mm, 96.6 mm], [half + 0.2 mm, 12 mm], [half + 14 mm, 12 mm]], width: 1.4 mm) }
+  // Over the pack, then out through the slots in both side rails.
+  band = extrude(side, 25 mm, both: true)
+  sketch buckle_plan on xz { buckle = rect(34 mm, 7 mm, center: [0, 99.5 mm], corner: 2 mm) }
+  buckle = extrude(buckle_plan, 32 mm, both: true)
+  color buckle "#8b9298"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

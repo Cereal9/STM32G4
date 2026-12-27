@@ -1,0 +1,10 @@
+partdown 3
+part "M5 nylon lock nut" {
+  material "304 stainless"
+  color "#aab1b7"
+  bought
+  designation "M5 nylon-insert lock nut"
+  sketch plan on xy { nut = ngon(6, across: 8 mm) - circle(d: 5.1 mm) }
+  body = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Rear brace" {
+  material "1018 steel"
+  color "#d9702b"
+  designation "1/4 x 1-1/4 in steel flat bar"
+  made by saw then bend then drill then coat
+  sketch bent on xz(-14 inch) { strap = round(stroke([[11.875 inch, 5.75 inch], [11.875 inch, 6.85 inch], [8.1 inch, 9.875 inch], [5.8 inch, 9.875 inch]], width: 0.25 inch), 0.1 inch) }
+  // Stops the hanging plate from folding sideways in a slide or against a curb.
+  strap = extrude(bent, 1.25 inch, both: true)
+  low = hole(place(origin: [11.75 inch, 14 inch, 6.2 inch], z: [-1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 0.344 inch, depth: 0.3 inch)
+  high = hole(place(origin: [0, 14 inch, 9.75 inch], z: [0, 0, -1], x: [1, 0, 0]), at: [[6.3 inch, 0], [7.2 inch, 0]], d: 5.5 mm, depth: 0.3 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_in = place(origin: [11.75 inch, 14 inch, 6.2 inch], z: [-1, 0, 0], x: [0, 1, 0])
+  frame high_under = axis(high, at: strap.bottom.near([6.7 inch, 14.4 inch, 9.75 inch]))
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Motor post" {
+  material "6061-T6"
+  color "#c3cad0"
+  bought
+  designation "Aluminum spacer, 5/16 in bore x {tall:in}"
+  param tall = 2.625 inch in 2 inch..4 inch "Height"
+  sketch plan on xy { tube = circle(d: 0.625 inch) - circle(d: 0.33 inch) }
+  body = extrude(plan, tall)
+  frame top = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

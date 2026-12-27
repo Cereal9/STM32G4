@@ -1,0 +1,22 @@
+partdown 3
+part "Front drop plate" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by waterjet
+  or made by machine
+  param thick = 0.5 inch in 0.25 inch..0.75 inch "Thickness"
+  sketch side on yz(12 inch) {
+    outline = polygon([[-17 inch, 11.55 inch], [-17 inch, 5 inch], [-16.2 inch, 3.6 inch], [-13.38 inch, 3.6 inch], [-13.38 inch, 7 inch], [-11.5 inch, 9 inch], [-11.5 inch, 11.55 inch]], corner: [0.3 inch, 0.5 inch, 0.3 inch, 0.15 inch, 0.5 inch, 0.4 inch, 0.3 inch])
+  }
+  // Hangs from the outside of the rail and carries the kingpin bracket.
+  // why: half an inch thick, because a wheel hit head-on twists this plate and 1/4 in bent in the stress test.
+  // why: the lower back edge is cut away so the steering arm can swing, with the bracket behind it as the stop past full lock.
+  plate = extrude(side, thick)
+  rail_bolts = hole(plate.right, at: grid(center: [-14.25 inch, 10 inch + 20 mm], count: [3, 2], step: [2.2 inch, 20 mm]), d: 5.5 mm)
+  bracket_bolts = hole(plate.right, at: [[-14 inch, 4.34 inch], [-14 inch, 6.04 inch]], d: 0.406 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_out = axis(rail_bolts, at: plate.right)
+  frame rail_in = axis(rail_bolts, at: plate.left)
+  frame upper_in = place(origin: [12 inch, -14 inch, 6.04 inch], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Pi Camera Module 3" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#2d7a4b"
+  bought
+  designation "Raspberry Pi Camera Module 3"
+  sketch board_plan on xy(0 mm) { shape = rect(25 mm, 24 mm, center: [0 mm, -3 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch mount_plan on xy(1.2 mm) { shape = rect(8.6 mm, 8.6 mm, center: [0 mm, -3 mm]) }
+  mount = extrude(mount_plan, 4.8 mm)
+  color mount "#23272b"
+  sketch lens_plan on xy(6 mm) { shape = circle(d: 6.5 mm, center: [0 mm, -3 mm]) }
+  lens = extrude(lens_plan, 3 mm)
+  color lens "#0d0f10"
+  // Cable socket on the back. The flat cable leaves downward.
+  sketch socket_plan on xy(0 mm) { shape = rect(21 mm, 5.6 mm, center: [0 mm, -12 mm]) }
+  socket = extrude(socket_plan, 2.8 mm, down: true)
+  color socket "#e8e4d8"
+  sketch holes_plan on xy(1.2 mm) { shape = circle(d: 2.2 mm, center: [-10.5 mm, -6.25 mm]) + circle(d: 2.2 mm, center: [10.5 mm, -6.25 mm]) + circle(d: 2.2 mm, center: [-10.5 mm, 6.25 mm]) + circle(d: 2.2 mm, center: [10.5 mm, 6.25 mm]) }
+  holes = cut(holes_plan, depth: 2.2 mm)
+  frame fix0 = place(origin: [-10.5 mm, -6.25 mm, 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [10.5 mm, -6.25 mm, 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [-10.5 mm, 6.25 mm, 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [10.5 mm, 6.25 mm, 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

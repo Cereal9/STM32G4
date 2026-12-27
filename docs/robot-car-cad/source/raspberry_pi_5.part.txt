@@ -1,0 +1,45 @@
+partdown 3
+part "Raspberry Pi 5" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#2d7a4b"
+  bought
+  designation "Raspberry Pi 5 with active cooler"
+  sketch board_plan on xy(0 mm) { shape = rect(85 mm, 56 mm, center: [0 mm, 0 mm], corner: 3 mm) }
+  board = extrude(board_plan, 1.4 mm)
+  sketch usb_ports_plan on xy(1.4 mm) { shape = rect(17.5 mm, 13.2 mm, center: [34.5 mm, -18.5 mm]) + rect(17.5 mm, 13.2 mm, center: [34.5 mm, -0.5 mm]) }
+  usb_ports = extrude(usb_ports_plan, 15.6 mm)
+  color usb_ports "#c3c8cc"
+  sketch ethernet_plan on xy(1.4 mm) { shape = rect(21 mm, 16 mm, center: [33 mm, 17.5 mm]) }
+  ethernet = extrude(ethernet_plan, 13.5 mm)
+  color ethernet "#c3c8cc"
+  sketch gpio_plan on xy(1.4 mm) { shape = rect(51 mm, 5 mm, center: [-10 mm, 24.5 mm]) }
+  gpio = extrude(gpio_plan, 8.5 mm)
+  color gpio "#23272b"
+  // Active cooler.
+  sketch cooler_plan on xy(3 mm) { shape = rect(46 mm, 34 mm, center: [-10 mm, 1 mm]) - rect(13 mm, 8 mm, center: [8.5 mm, -13 mm]) }
+  cooler = extrude(cooler_plan, 10 mm)
+  color cooler "#aab2b8"
+  sketch chip_plan on xy(1.4 mm) { shape = rect(24 mm, 24 mm, center: [-13 mm, 1 mm]) }
+  chip = extrude(chip_plan, 1.6 mm)
+  color chip "#8b9298"
+  sketch fan_plan on xy(13 mm) { shape = circle(d: 22 mm, center: [-1 mm, 1 mm]) }
+  fan = extrude(fan_plan, 1 mm)
+  color fan "#23272b"
+  sketch usb_c_plan on xy(1.4 mm) { shape = rect(9 mm, 7 mm, center: [-31 mm, -25.5 mm]) }
+  usb_c = extrude(usb_c_plan, 3.2 mm)
+  color usb_c "#c3c8cc"
+  sketch hdmi_plan on xy(1.4 mm) { shape = rect(7 mm, 7 mm, center: [-17 mm, -25.5 mm]) + rect(7 mm, 7 mm, center: [-4 mm, -25.5 mm]) }
+  hdmi = extrude(hdmi_plan, 3.2 mm)
+  color hdmi "#c3c8cc"
+  // The two camera and display ports. The flat cable stands straight up out of one.
+  sketch cam_plan on xy(1.4 mm) { shape = rect(3.4 mm, 14.5 mm, center: [5.5 mm, -17.5 mm]) + rect(3.4 mm, 14.5 mm, center: [12 mm, -17.5 mm]) }
+  cam_ports = extrude(cam_plan, 5 mm)
+  color cam_ports "#e8e4d8"
+  sketch holes_plan on xy(1.4 mm) { shape = circle(d: 2.8 mm, center: [-39 mm, -24.5 mm]) + circle(d: 2.8 mm, center: [-39 mm, 24.5 mm]) + circle(d: 2.8 mm, center: [19 mm, -24.5 mm]) + circle(d: 2.8 mm, center: [19 mm, 24.5 mm]) }
+  holes = cut(holes_plan, depth: 2.4 mm)
+  frame fix0 = place(origin: [-39 mm, -24.5 mm, 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [-39 mm, 24.5 mm, 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [19 mm, -24.5 mm, 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [19 mm, 24.5 mm, 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

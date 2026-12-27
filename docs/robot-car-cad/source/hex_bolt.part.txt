@@ -1,0 +1,15 @@
+partdown 3
+part "Hex bolt" {
+  material "Grade 5 steel" (density: 7850 kg/m3)
+  color "#7d858c"
+  bought
+  designation "Grade 5 hex bolt, {d:in} x {length:in}"
+  param d = 0.3125 inch in 0.25 inch..0.75 inch "Diameter"
+  param length = 1 inch in 0.5 inch..5 inch "Length"
+  sketch head_plan on xy { head = ngon(6, across: 1.5 * d + 0.03 inch) }
+  head = extrude(head_plan, 0.65 * d)
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  tip = chamfer(edges(shank.end), 0.03 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

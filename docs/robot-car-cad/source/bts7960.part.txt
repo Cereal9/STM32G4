@@ -1,0 +1,25 @@
+partdown 3
+part "Steering motor driver (BTS7960)" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#1e4f91"
+  bought
+  designation "BTS7960 43 A H-bridge module"
+  sketch board_plan on xy(0 mm) { shape = rect(50 mm, 50 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch sink_base_plan on xy(1.6 mm) { shape = rect(32 mm, 40 mm, center: [0 mm, 3 mm]) }
+  sink_base = extrude(sink_base_plan, 5.4 mm)
+  color sink_base "#23272b"
+  sketch sink_fins_plan on xy(7 mm) { shape = rect(2.4 mm, 40 mm, center: [-14 mm, 3 mm]) + rect(2.4 mm, 40 mm, center: [-7 mm, 3 mm]) + rect(2.4 mm, 40 mm, center: [0 mm, 3 mm]) + rect(2.4 mm, 40 mm, center: [7 mm, 3 mm]) + rect(2.4 mm, 40 mm, center: [14 mm, 3 mm]) }
+  sink_fins = extrude(sink_fins_plan, 26 mm)
+  color sink_fins "#23272b"
+  sketch power_block_plan on xy(1.6 mm) { shape = rect(30 mm, 7 mm, center: [0 mm, -21 mm]) }
+  power_block = extrude(power_block_plan, 9.4 mm)
+  color power_block "#2e8b57"
+  sketch holes_plan on xy(1.6 mm) { shape = circle(d: 3.3 mm, center: [-21 mm, -21 mm]) + circle(d: 3.3 mm, center: [-21 mm, 21 mm]) + circle(d: 3.3 mm, center: [21 mm, -21 mm]) + circle(d: 3.3 mm, center: [21 mm, 21 mm]) }
+  holes = cut(holes_plan, depth: 2.6 mm)
+  frame fix0 = place(origin: [-21 mm, -21 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [-21 mm, 21 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [21 mm, -21 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [21 mm, 21 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

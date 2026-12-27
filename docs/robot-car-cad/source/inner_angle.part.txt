@@ -1,0 +1,16 @@
+partdown 3
+part "Inner angle" {
+  material "6061-T6"
+  color "#8f989f"
+  designation "2 x 1-1/2 x 1/4 in aluminum angle x 5 in"
+  made by saw then drill
+  or made by machine
+  sketch section on xz(-16.5 inch) { l = polygon([[12.25 inch, 11.7 inch], [12.25 inch, 9.7 inch], [12.5 inch, 9.7 inch], [12.5 inch, 11.45 inch], [13.75 inch, 11.45 inch], [13.75 inch, 11.7 inch]]) }
+  // Shares its bolts with the inner plate, straight into the rail.
+  angle = extrude(section, 5 inch)
+  rail_bolts = hole(place(origin: [12.5 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[12.1 inch, 10 inch + 10 mm], [14 inch, 10 inch + 10 mm], [15.9 inch, 10 inch + 10 mm], [12 inch, 10 inch + 30 mm], [13.3 inch, 10 inch + 30 mm], [14.7 inch, 10 inch + 30 mm], [16 inch, 10 inch + 30 mm]], d: 5.5 mm)
+  bridge_bolts = hole(angle.top, at: [[13.15 inch, 12.25 inch], [13.15 inch, 15.75 inch]], d: 0.344 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_out = axis(rail_bolts, at: angle.right.near([12.5 inch, 14 inch, 10.5 inch]))
+  frame bridge_under = axis(bridge_bolts, at: angle.bottom.near([13 inch, 14 inch, 11.45 inch]))
+}

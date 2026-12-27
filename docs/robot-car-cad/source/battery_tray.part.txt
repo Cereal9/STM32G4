@@ -1,0 +1,22 @@
+partdown 3
+part "Battery tray (1/8 in aluminum)" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by laser
+  or made by waterjet
+  param wide = 8.5 inch in 7 inch..10 inch "Width"
+  param long = 17.75 inch in 14 inch..18 inch "Length"
+  sketch plan on xy { outline = rect(wide, long, corner: 0.25 inch) }
+  // why: metal under the pack instead of plastic, because HDPE burns.
+  sheet = extrude(plan, 0.125 inch)
+  bolts = hole(sheet.top, at: mirrored([[1.3 inch, 8.25 inch], [3.7 inch, 8.25 inch]], across: both), d: 5.5 mm)
+  frame top = place(origin: [0, 0, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_r = place(origin: [70.485 mm, 0, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_l = place(origin: [-70.485 mm, 0, 0.125 inch], z: [0, 0, 1], x: [-1, 0, 0])
+  frame stop_b = place(origin: [0, 7.3 inch, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_f = place(origin: [0, -7.3 inch, 0.125 inch], z: [0, 0, 1], x: [-1, 0, 0])
+  frame strap_f = place(origin: [0, -90 mm, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame strap_b = place(origin: [0, 90 mm, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+}
