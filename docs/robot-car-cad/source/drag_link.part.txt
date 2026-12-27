@@ -1,0 +1,21 @@
+partdown 3
+part "Drag link with rod ends" {
+  material "6061-T6"
+  color "#c9ced2"
+  bought
+  designation "5/16-24 link, {length:mm} between joint centers"
+  param length = 130 mm in 110 mm..160 mm "Between joint centers"
+  sketch hex_plan on yz { bar = ngon(6, across: 0.5 inch) }
+  bar = extrude(hex_plan, length - 3.4 inch, both: true)
+  sketch stud_plan on yz { stud = circle(d: 0.3125 inch) }
+  studs = extrude(stud_plan, length - 0.6 inch, both: true)
+  sketch eye_plan on xy(-0.17 inch) { eyes = circle(d: 0.875 inch, center: [length / 2, 0]) + circle(d: 0.875 inch, center: [-length / 2, 0]) }
+  // Passes the crank's push to the tie rod.
+  eyes = extrude(eye_plan, 0.34 inch)
+  bolt_holes = hole(place(origin: [0, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0]), at: [[length / 2, 0], [-length / 2, 0]], d: 0.32 inch)
+  color eyes "#d1b25f"
+  frame crank_top = place(origin: [-length / 2, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_under = place(origin: [-length / 2, 0, -0.17 inch], z: [0, 0, -1], x: [1, 0, 0])
+  frame rod_top = place(origin: [length / 2, 0, 0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame rod_under = place(origin: [length / 2, 0, -0.17 inch], z: [0, 0, 1], x: [1, 0, 0])
+}

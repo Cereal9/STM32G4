@@ -1,0 +1,18 @@
+partdown 3
+part "Outer angle" {
+  material "6061-T6"
+  color "#8f989f"
+  designation "2 x 1-1/2 x 1/4 in aluminum angle x 5 in"
+  made by saw then drill
+  or made by machine
+  param gap = 3.73 inch in 2.6 inch..5 inch "Gap between the plates"
+  let x0 = 12.25 inch + gap
+  sketch section on xz(-16.5 inch) { l = polygon([[x0, 11.7 inch], [x0 - 1.5 inch, 11.7 inch], [x0 - 1.5 inch, 11.45 inch], [x0 - 0.25 inch, 11.45 inch], [x0 - 0.25 inch, 9.7 inch], [x0, 9.7 inch]]) }
+  // Turns the corner between the bridge and the outer plate.
+  angle = extrude(section, 5 inch)
+  plate_bolts = hole(angle.right, at: [[12.25 inch, 10.7 inch], [15.75 inch, 10.7 inch]], d: 0.344 inch)
+  bridge_bolts = hole(angle.top, at: [[x0 - 0.9 inch, 12.25 inch], [x0 - 0.9 inch, 15.75 inch]], d: 0.344 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_in = axis(plate_bolts, at: angle.left.near([x0 - 0.25 inch, 14 inch, 10.5 inch]))
+  frame bridge_under = axis(bridge_bolts, at: angle.bottom.near([x0 - 0.9 inch, 14 inch, 11.45 inch]))
+}

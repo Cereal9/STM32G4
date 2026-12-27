@@ -1,0 +1,16 @@
+partdown 3
+part "36V to 12V buck converter, 3 A" {
+  material "Potted module" (density: 1700 kg/m3)
+  color "#23272b"
+  bought
+  designation "36V to 12V, 3 A, for the contactor coil"
+  sketch flange_plan on xy(0 mm) { shape = rect(64 mm, 14 mm, center: [0 mm, 0 mm], corner: 3 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch case_plan on xy(0 mm) { shape = rect(46 mm, 26 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  case = extrude(case_plan, 16 mm)
+  sketch holes_plan on xy(2.5 mm) { shape = circle(d: 3.3 mm, center: [-28 mm, 0 mm]) + circle(d: 3.3 mm, center: [28 mm, 0 mm]) }
+  holes = cut(holes_plan, depth: 3.5 mm)
+  frame fix0 = place(origin: [-28 mm, 0 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [28 mm, 0 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Washer" {
+  material "304 stainless"
+  color "#b5bcc2"
+  bought
+  designation "Flat washer, {bore:mm} bore x {od:mm} x {thick:mm}"
+  param bore = 5.3 mm in 4 mm..30 mm "Bore"
+  param od = 15 mm in 8 mm..50 mm "Outside"
+  param thick = 1.2 mm in 0.5 mm..5 mm "Thickness"
+  sketch plan on xy { ring = circle(d: od) - circle(d: bore) }
+  body = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

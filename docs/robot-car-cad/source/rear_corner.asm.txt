@@ -1,0 +1,59 @@
+partdown 3
+assembly "Rear motor mount" {
+  param gap = 3.73 inch in 2.6 inch..5 inch "Gap between the plates (motor axle, shoulder to shoulder)"
+  param axle_length = 5.4 inch in 4 inch..7 inch "Motor axle length"
+  use inner = part("rear_inner_plate.part")
+  use outer = part("rear_outer_plate.part", gap: gap)
+  use bridge = part("rear_bridge.part", gap: gap)
+  use angle_in = part("inner_angle.part")
+  use angle_out = part("outer_angle.part", gap: gap)
+  use brace = part("rear_brace.part")
+  use axle = part("motor_axle.part", gap: gap, length: axle_length)
+  use wheel = part("rear_wheel.part")
+  joint j1 = fixed(inner.o, outer.o, same_way: true)
+  joint j2 = fixed(inner.o, bridge.o, same_way: true)
+  joint j3 = fixed(inner.o, angle_in.o, same_way: true)
+  joint j4 = fixed(inner.o, angle_out.o, same_way: true)
+  joint j5 = fixed(inner.o, brace.o, same_way: true)
+  frame hub = place(origin: [12.25 inch + gap / 2, 14 inch, 5 inch], z: [1, 0, 0], x: [0, 1, 0])
+  joint j6 = fixed(hub, axle.middle, same_way: true)
+  joint spin = revolute(axle.middle, wheel.axle, same_way: true)
+
+  // The plate and the angle share seven bolts into the rail's two slots.
+  use tn_low = part("t_nut.part", copies: 3)
+  use m5_rail = part("m5_bolt.part", length: 18 mm, copies: 7)
+  use tn_high = part("t_nut.part", copies: 4)
+  joint k2 = fixed(inner.low_in, tn_low.seat)
+  joint k3 = fixed(angle_in.rail_out, m5_rail.seat)
+  joint k4 = fixed(inner.high_in, tn_high.seat)
+  fit f1 = threaded(m5_rail, tn_low)
+  fit f2 = threaded(m5_rail, tn_high)
+
+  use bridge_bolts = part("hex_bolt.part", copies: 4)
+  use nuts_in = part("lock_nut.part", copies: 2)
+  use nuts_out = part("lock_nut.part", copies: 2)
+  joint k5 = fixed(bridge.bolt_top, bridge_bolts.seat)
+  joint k6 = fixed(angle_in.bridge_under, nuts_in.seat)
+  joint k7 = fixed(angle_out.bridge_under, nuts_out.seat)
+  use side_bolts = part("hex_bolt.part", copies: 2)
+  use side_nuts = part("lock_nut.part", copies: 2)
+  joint k8 = fixed(outer.angle_out, side_bolts.seat)
+  joint k9 = fixed(angle_out.plate_in, side_nuts.seat)
+
+  use brace_bolt = part("hex_bolt.part")
+  use brace_nut = part("lock_nut.part")
+  joint k10 = fixed(inner.brace_out, brace_bolt.seat)
+  joint k11 = fixed(brace.low_in, brace_nut.seat)
+  use top_bolts = part("m5_bolt.part", length: 45 mm, copies: 2)
+  joint k12 = fixed(brace.high_under, top_bolts.seat)
+
+  // Axle nuts clamp both plates against the motor's shoulders.
+  use wash_in = part("washer.part", bore: 12.5 mm, od: 24 mm, thick: 2.5 mm)
+  use wash_out = part("washer.part", bore: 12.5 mm, od: 24 mm, thick: 2.5 mm)
+  use axle_nut_in = part("axle_nut.part", d: 12.2 mm, across: 18 mm, tall: 10 mm)
+  use axle_nut_out = part("axle_nut.part", d: 12.2 mm, across: 18 mm, tall: 10 mm)
+  joint k13 = fixed(inner.axle_in, wash_in.seat)
+  joint k14 = fixed(outer.axle_out, wash_out.seat)
+  joint k15 = fixed(wash_in.top, axle_nut_in.seat)
+  joint k16 = fixed(wash_out.top, axle_nut_out.seat)
+}

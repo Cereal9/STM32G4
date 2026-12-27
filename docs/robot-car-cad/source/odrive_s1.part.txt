@@ -1,0 +1,35 @@
+partdown 3
+part "ODrive S1 motor controller" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#1d2226"
+  bought
+  designation "ODrive S1"
+  // rough: 66 x 50 mm outline. Height and hole spacing are typical, so check them on the real drive.
+  sketch board_plan on xy(0 mm) { shape = rect(66 mm, 50 mm, center: [0 mm, 0 mm], corner: 2.5 mm) }
+  board = extrude(board_plan, 4 mm)
+  sketch case_plan on xy(4 mm) { shape = rect(50 mm, 48 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  case = extrude(case_plan, 9 mm)
+  color case "#2a2f34"
+  sketch fins_plan on xy(13 mm) { shape = rect(2.4 mm, 26 mm, center: [-12 mm, -4 mm]) + rect(2.4 mm, 26 mm, center: [-6 mm, -4 mm]) + rect(2.4 mm, 26 mm, center: [0 mm, -4 mm]) + rect(2.4 mm, 26 mm, center: [6 mm, -4 mm]) + rect(2.4 mm, 26 mm, center: [12 mm, -4 mm]) }
+  fins = extrude(fins_plan, 2.5 mm)
+  color fins "#2a2f34"
+  // Motor phases A, B and C.
+  sketch motor_pads_plan on xy(13 mm) { shape = rect(9 mm, 6 mm, center: [-14 mm, 21 mm]) + rect(9 mm, 6 mm, center: [0 mm, 21 mm]) + rect(9 mm, 6 mm, center: [14 mm, 21 mm]) }
+  motor_pads = extrude(motor_pads_plan, 2 mm)
+  color motor_pads "#d1a83f"
+  // Battery plus and minus.
+  sketch power_pads_plan on xy(4 mm) { shape = rect(7 mm, 8 mm, center: [-28.5 mm, -6 mm]) + rect(7 mm, 8 mm, center: [-28.5 mm, 6 mm]) }
+  power_pads = extrude(power_pads_plan, 3 mm)
+  color power_pads "#d1a83f"
+  // CAN, encoder and brake resistor plugs.
+  sketch plugs_plan on xy(4 mm) { shape = rect(8 mm, 7.4 mm, center: [28.5 mm, -9 mm]) + rect(8 mm, 7.4 mm, center: [28.5 mm, 0 mm]) + rect(8 mm, 7.4 mm, center: [28.5 mm, 9 mm]) }
+  plugs = extrude(plugs_plan, 5 mm)
+  color plugs "#efece2"
+  sketch holes_plan on xy(4 mm) { shape = circle(d: 3.3 mm, center: [-29 mm, -21 mm]) + circle(d: 3.3 mm, center: [-29 mm, 21 mm]) + circle(d: 3.3 mm, center: [29 mm, -21 mm]) + circle(d: 3.3 mm, center: [29 mm, 21 mm]) }
+  holes = cut(holes_plan, depth: 5 mm)
+  frame fix0 = place(origin: [-29 mm, -21 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [-29 mm, 21 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix2 = place(origin: [29 mm, -21 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix3 = place(origin: [29 mm, 21 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

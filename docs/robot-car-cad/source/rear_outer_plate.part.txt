@@ -1,0 +1,25 @@
+partdown 3
+part "Rear outer plate" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by waterjet
+  or made by machine
+  param gap = 3.73 inch in 2.6 inch..5 inch "Gap between the plates"
+  param thick = 0.25 inch in 0.25 inch..0.5 inch "Thickness"
+  param axle_d = 12 mm in 10 mm..16 mm "Motor axle diameter"
+  param axle_flat = 10 mm in 8 mm..14 mm "Across the axle flats"
+  let x0 = 12.25 inch + gap
+  sketch side on yz(x0) {
+    outline = polygon([[11.5 inch, 11.7 inch], [11.5 inch, 8 inch], [12.4 inch, 4 inch], [15.6 inch, 4 inch], [16.5 inch, 8 inch], [16.5 inch, 11.7 inch]], corner: [0.05 inch, 0.3 inch, 0.3 inch, 0.3 inch, 0.3 inch, 0.05 inch])
+  }
+  // Holds the outer end of the motor axle, so the axle is not a cantilever.
+  plate = extrude(side, thick)
+  // why: closed, for the same reason as on the inner plate.
+  sketch axle_shape on plate.right { d_hole = circle(d: axle_d + 0.2 mm, center: [14 inch, 5 inch]) & rect(axle_d + 1 mm, axle_flat + 0.15 mm, center: [14 inch, 5 inch]) }
+  axle_hole = cut(axle_shape)
+  angle_bolts = hole(plate.right, at: [[12.25 inch, 10.7 inch], [15.75 inch, 10.7 inch]], d: 0.344 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame angle_out = axis(angle_bolts, at: plate.right)
+  frame axle_out = place(origin: [x0 + thick, 14 inch, 5 inch], z: [1, 0, 0], x: [0, 1, 0])
+}

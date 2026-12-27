@@ -1,0 +1,12 @@
+partdown 3
+assembly "Front wheel on its spindle" {
+  use spindle = part("spindle.part")
+  use spacer = part("spacer.part")
+  use wheel = part("front_wheel.part")
+  use washer = part("washer.part", bore: 16.2 mm, od: 30 mm, thick: 2.4 mm)
+  use nut = part("lock_nut.part", d: 0.625 inch, across: 0.9375 inch, tall: 0.75 inch)
+  joint j1 = fixed(spindle.spacer_seat, spacer.seat)
+  joint roll = revolute(spindle.wheel_seat, wheel.axle, same_way: true)
+  joint j2 = fixed(spindle.nut_seat, washer.seat)
+  joint j3 = fixed(washer.top, nut.seat)
+}

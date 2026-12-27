@@ -1,0 +1,23 @@
+partdown 3
+part "Main fuse and holder (MIDI)" {
+  material "Nylon" (density: 1300 kg/m3)
+  color "#23272b"
+  bought
+  designation "MIDI fuse holder with cover, 58 V DC or more, fuse sized to the battery wire"
+  sketch base_plan on xy(0 mm) { shape = rect(28 mm, 80 mm, center: [0 mm, 0 mm], corner: 3 mm) }
+  base = extrude(base_plan, 8 mm)
+  sketch fuse_plan on xy(8 mm) { shape = rect(13 mm, 34 mm, center: [0 mm, 0 mm]) }
+  fuse = extrude(fuse_plan, 12 mm)
+  color fuse "#d5b03a"
+  sketch studs_plan on xy(8 mm) { shape = rect(14 mm, 12 mm, center: [0 mm, -20 mm]) + rect(14 mm, 12 mm, center: [0 mm, 20 mm]) }
+  studs = extrude(studs_plan, 10 mm)
+  color studs "#c8ccd0"
+  sketch cover_plan on xy(18 mm) { shape = rect(24 mm, 58 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  cover = extrude(cover_plan, 10 mm)
+  color cover "#c7402f"
+  sketch holes_plan on xy(8 mm) { shape = circle(d: 3.3 mm, center: [0 mm, -35 mm]) + circle(d: 3.3 mm, center: [0 mm, 35 mm]) }
+  holes = cut(holes_plan, depth: 9 mm)
+  frame fix0 = place(origin: [0 mm, -35 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [0 mm, 35 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

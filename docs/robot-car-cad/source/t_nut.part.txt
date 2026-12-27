@@ -1,0 +1,12 @@
+partdown 3
+part "M5 T-nut" {
+  material "1018 steel"
+  color "#c9a75a"
+  bought
+  designation "M5 T-nut, 20 series, 6 mm slot"
+  sketch plan on xy(-1.85 mm) { block = rect(10.4 mm, 10.4 mm) }
+  block = extrude(plan, 3.7 mm, down: true)
+  taper = chamfer(edges(block.end, block.sides), 2.2 mm)
+  tapped = hole(block.start, at: [0, 0], thread: "M5")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

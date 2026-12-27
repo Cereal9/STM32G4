@@ -1,0 +1,58 @@
+{
+ "title": "Slide into curb",
+ "format": "5.160",
+ "target": 1.5,
+ "body": "front_r.plate",
+ "inputs": [
+  "front_r.plate.thick",
+  "abs(front_r.brace.zmin - front_r.plate.zmin) < 1 inch",
+  "abs(front_r.bracket.xmin - front_r.plate.xmax) < 0.1 inch",
+  "deck.mass + 27 kg"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d1rxnf132166136261;axis=z;parts=04s0f,2,0 126fh,2,1 1lqch,1,0 2mq3q,2,0 34kmh,34,1 37yxe,9,0 40nrm,22,0 4iv5w,55,0 4lhxz,1,0 54ofi,2,0 5rywu,1,0 6bhpf,1,0 6l796,18,0 6v5m1,1,0 7w4a7,2,0 9gvpz,1,0 a85gc,1,0 bb9nx,2,0 by65e,78,0 c57rj,2,0 epqh7,2,0 fcuiv,1,0 fh292,4,0 fwssq,1,0 grf2e,1,0 gx683,2,0 h1tgr,18,0 h3oaq,2,0 hikpa,1,0 hl6hv,1,0 hu9j5,1,0 i51pu,4,0 i5k1j,1,0 insbw,2,0 j1yyp,3,0 ku08j,32,2 lfdix,4,0 ls0oa,1,1 mjp51,1,0 nt584,1,0 o9zib,2,1 obss2,2,0 ocyf6,121,6 ovajh,1,0 p2xb3,1,0 q0cw6,1,0 raaxp,1,0 rm3re,2,0 sadp4,1,0 sg6q7,2,1 sk743,1,0 stak5,1,0 sw7f6,2,0 t1fwi,2,0 t3b50,2,1 tp2r7,1,1 u7cba,1,0 udipf,18,0 uojy0,2,0 uopez,1,0 v8jk1,1,0 vg1zg,1,0 vm7pa,2,0 wkb8u,1,0 woxym,99,0 xoh07,2,0 y2u18,1,0 znoaj,1,0 zpn7o,2,0;126fh:contact=304.8,317.5,317.5,317.5 -431.8,-292.1,-370.7,-340.5 91.4,293.4,93.7,169.9;34kmh:contact=304.8,317.5,304.8,304.8 -431.8,-292.1,-363.8,-347.4 91.4,293.4,146.3,160.6;ku08j:contact=304.8,317.5,304.8,304.8,317.5,317.5 -431.8,-292.1,-364.3,-364.3,-346.9,-346.9 91.4,293.4,102.7,145.9,117.8,160.9;ls0oa:contact=304.8,317.5,304.8,304.8 -431.8,-292.1,-431.8,-304.8 91.4,293.4,247.7,254;o9zib:contact=304.8,317.5,304.8,304.8 -431.8,-292.1,-371.5,-339.7 91.4,293.4,96.5,247.6;ocyf6:contact=304.8,317.5,304.8,304.8,304.8,304.8,304.8,304.8,317.5,317.5,317.5,317.5,317.5,317.5 -431.8,-292.1,-422.6,-422.6,-366.7,-366.7,-310.8,-310.8,-413.1,-413.1,-357.2,-357.2,-301.3,-301.3 91.4,293.4,259.3,259.3,259.3,279.3,279.3,279.3,268.7,268.7,268.7,288.7,288.7,288.7;sg6q7:contact=304.8,317.5,304.8,317.5 -431.8,-292.1,-368.2,-292.1 91.4,293.4,101.7,162;t3b50:contact=304.8,317.5,304.8,304.8 -431.8,-292.1,-431.8,-292.1 91.4,293.4,254,293.4;tp2r7:contact=304.8,317.5,304.8,304.8 -431.8,-292.1,-431.8,-292.1 91.4,293.4,293.4,293.4;t3b50:material=6063-T5 aluminum;front_r.plate.thick @ front_r.plate.thick:mm1:12.7 @ front_r.plate.thick=12.7;abs(front_r.brace.zmin - front_r.plate.zmin) < 1 inch @ front_r.brace.zmin:mm1:96.52 front_r.plate.zmin:mm1:91.44 @ abs(front_r.brace.zmin-front_r.plate.zmin) < 25.4=true;abs(front_r.bracket.xmin - front_r.plate.xmax) < 0.1 inch @ front_r.bracket.xmin:mm1:317.5 front_r.plate.xmax:mm1:317.5 @ abs(front_r.bracket.xmin-front_r.plate.xmax) < 2.54=true;deck.mass + 27 kg @ deck.mass:g1:3358.779 @ deck.mass+27000=30358.78;tp2r7:layout=557000,0,0,0,297.2,12.7,139.7,201.9;ku08j:layout=23200,452.9,-6.4,-34.4,216.3,12.7,139.7,201.9;o9zib:layout=41500,236.2,0,-355.6,172.1,12.7,139.7,201.9;sg6q7:layout=38200,385.6,0,-311.6,131.8,12.7,139.7,201.9;making=1mz5ggl;weighed=1a19wc,qhhciq;#=66vgxw",
+  "touches": "0=1;0:t3b50=1;1=1;1:ku08j=1;1:sg6q7=1;2=1;2:o9zib=1;2:sg6q7=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=dgal3j12166136261;axis=z;solid=203591705;strength=3673184331;up=[0,0,1];asked=2292375530;seconds=2",
+  "edges": "civgvz=z 254~293.37 91.44~293.37 middle max0:266.75 min1:281.25|rail_bolts hole [-1,0,0] from [304.8,-420.58,261.25] to [317.5,-415.08,266.75] 0t7z-kip0-314-ghne-aby2-@zf0u|rail_bolts hole [-1,0,0] from [304.8,-420.58,281.25] to [317.5,-415.08,286.75] 0t7z-tpxp-314-hevy-b96m-@jk07;11py3b7=x 425.45~425.45 304.8~317.5 near max:317.5 max:317.5,y -355.6~-355.6 -360.76~-350.44 middle min:-360.76 max:-350.44,z 0~0 105.08~158.57 near min:105.08 min:105.08;2aihf1=x 304.8~304.8 304.8~304.8 near min:304.8 min:304.8,y -365.76~-365.76 -431.8~-292.1 near min0:-360.76 max1:-407.06,z 110.24~110.24 91.44~293.37 middle max0:115.39 min0:105.08|bracket_bolts hole [-1,0,0] from [304.8,-360.76,105.08] to [317.5,-350.44,115.39] 0t7z-m3x4-314-ypv6-@n88k|plate convex [1,0,0] from [304.8,-413.67,91.44] to [317.5,-407.06,95.28] 0t7z-96x6-121-2mym-5ptn-@xnti"
+ },
+ "partBox": [
+  [304.8,-431.8,91.44],
+  [317.5,-292.1,293.37]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Rail joint",
+   "faces": [
+    "plate flat [-1,0,0] from [304.8,-431.8,91.44] to [304.8,-292.1,293.37] 0t7z-lpm3-79-@cva5"
+   ],
+   "between": {
+    "z": ["254 mm","293.37 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wheel push",
+   "faces": [
+    "bracket_bolts hole [-1,0,0] from [304.8,-360.76,105.08] to [317.5,-350.44,115.39] 0t7z-m3x4-314-ypv6-@n88k",
+    "bracket_bolts hole [-1,0,0] from [304.8,-360.76,148.26] to [317.5,-350.44,158.57] 0t7z-bt4j-314-o1se-@e8wr"
+   ],
+   "through": ["425.45 mm","-355.6 mm",0],
+   "force": ["-960 N",0,"258 N"],
+   "supports": false
+  },
+  {
+   "name": "Brace",
+   "faces": [
+    "plate flat [-1,0,0] from [304.8,-431.8,91.44] to [304.8,-292.1,293.37] 0t7z-lpm3-79-@cva5"
+   ],
+   "spot": ["304.8 mm","-365.76 mm","110.24 mm"],
+   "force": ["1415.4 N",0,0],
+   "supports": true
+  }
+ ]
+}

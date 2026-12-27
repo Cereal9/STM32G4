@@ -1,0 +1,30 @@
+partdown 3
+part "Deck (1/4 in HDPE)" {
+  material "HDPE" (density: 955 kg/m3)
+  color "#25282b"
+  made by saw then drill
+  or made by cnc_router
+  or made by waterjet
+  param wide = 24 inch in 20 inch..30 inch "Width"
+  param long = 36 inch in 30 inch..40 inch "Length"
+  param thick = 0.25 inch in 0.25 inch..0.75 inch "Thickness"
+  sketch plan on xy { outline = rect(wide, long, corner: 0.75 inch) }
+  sheet = extrude(plan, thick)
+  // why: oversize holes, because HDPE grows and shrinks with temperature.
+  bolts = hole(sheet.top, at: mirrored([[12 inch - 10 mm, -16 inch], [12 inch - 10 mm, -7 inch], [12 inch - 10 mm, 3 inch], [12 inch - 10 mm, 12 inch]], across: y), d: 7 mm)
+  // The battery bolts go on into the cross members.
+  battery_bolts = hole(sheet.top, at: [[3.7 inch, 14 inch], [-3.7 inch, 14 inch], [3.7 inch, -2.5 inch], [-3.7 inch, -2.5 inch], [1.3 inch, 14 inch], [-1.3 inch, 14 inch], [-1.3 inch, -2.5 inch], [1.3 inch, -2.5 inch]], d: 7 mm)
+  plate_bolts = hole(sheet.top, at: [[-156 mm, -417 mm], [-156 mm, -318 mm], [-156 mm, -219 mm], [156 mm, -417 mm], [156 mm, -318 mm], [156 mm, -219 mm], [147 mm, 111 mm], [147 mm, 245 mm], [243 mm, 111 mm], [243 mm, 245 mm], [-243 mm, 111 mm], [-243 mm, 245 mm], [-147 mm, 111 mm], [-147 mm, 245 mm], [-223.5 mm, 388.6 mm], [-223.5 mm, 446.6 mm], [139.5 mm, 388.6 mm], [139.5 mm, 446.6 mm]], d: 6 mm)
+  mast_bolts = hole(sheet.top, at: [[-7 mm, -447.2 mm], [-69 mm, -447.2 mm]], d: 6 mm)
+  estop_holes = hole(sheet.top, at: [[166 mm, 386 mm], [214 mm, 434 mm], [166 mm, 434 mm], [214 mm, 386 mm]], d: 4.5 mm)
+  // Motor and sensor cables come up here. Fit rubber grommets so the edge can't chafe them.
+  cable_holes = hole(sheet.top, at: [[235 mm, 300 mm], [-235 mm, 300 mm], [-90 mm, -185 mm]], d: 1.125 inch)
+  // Pilot holes for the cable tie mounts.
+  tie_holes = hole(sheet.top, at: [[205 mm, 278 mm], [-205 mm, 278 mm], [-122 mm, -187 mm], [123 mm, 320 mm], [123 mm, 40 mm], [123 mm, -140 mm], [-123 mm, 320 mm], [-123 mm, 40 mm], [-123 mm, -140 mm]], d: 3.2 mm)
+  frame cable_tops = axis(cable_holes, at: sheet.top)
+  frame plate_under = axis(plate_bolts, at: sheet.bottom)
+  frame estop_under = axis(estop_holes, at: sheet.bottom)
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_top = axis(bolts, at: sheet.top)
+  frame bolt_under = axis(bolts, at: sheet.bottom)
+}

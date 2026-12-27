@@ -1,0 +1,40 @@
+partdown 3
+part "NUCLEO-G474RE" {
+  material "FR4 with components" (density: 2200 kg/m3)
+  color "#eef0ef"
+  bought
+  designation "NUCLEO-G474RE"
+  // The ST board outline: 82.5 x 70 mm.
+  sketch board_plan on xy(0 mm) { shape = rect(82.5 mm, 70 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  // Where the ST-LINK end snaps off.
+  sketch snap_slots_plan on xy(1.6 mm) { shape = rect(1.5 mm, 22 mm, center: [-15.5 mm, -20 mm]) + rect(1.5 mm, 22 mm, center: [-15.5 mm, 20 mm]) }
+  snap_slots = extrude(snap_slots_plan, 0.2 mm)
+  color snap_slots "#c9cdd0"
+  // The two 38-pin headers, which also stick out underneath.
+  sketch morpho_plan on xy(1.6 mm) { shape = rect(48.3 mm, 5.1 mm, center: [12 mm, -31.5 mm]) + rect(48.3 mm, 5.1 mm, center: [12 mm, 31.5 mm]) }
+  morpho = extrude(morpho_plan, 8.8 mm)
+  color morpho "#23272b"
+  sketch morpho_pins_plan on xy(-7 mm) { shape = rect(47 mm, 3 mm, center: [12 mm, -31.5 mm]) + rect(47 mm, 3 mm, center: [12 mm, 31.5 mm]) }
+  morpho_pins = extrude(morpho_pins_plan, 7 mm)
+  color morpho_pins "#d1a83f"
+  sketch sockets_plan on xy(1.6 mm) { shape = rect(20 mm, 2.6 mm, center: [1 mm, -24.5 mm]) + rect(20 mm, 2.6 mm, center: [24 mm, -24.5 mm]) + rect(20 mm, 2.6 mm, center: [4 mm, 24.5 mm]) + rect(20 mm, 2.6 mm, center: [27 mm, 24.5 mm]) }
+  sockets = extrude(sockets_plan, 8.5 mm)
+  color sockets "#23272b"
+  sketch mcu_plan on xy(1.6 mm) { shape = rect(10 mm, 10 mm, center: [13 mm, 0 mm]) }
+  mcu = extrude(mcu_plan, 1.6 mm)
+  color mcu "#202326"
+  sketch stlink_plan on xy(1.6 mm) { shape = rect(7 mm, 7 mm, center: [-28 mm, 0 mm]) }
+  stlink = extrude(stlink_plan, 1.2 mm)
+  color stlink "#202326"
+  sketch usb_plan on xy(1.6 mm) { shape = rect(6 mm, 8 mm, center: [-38.5 mm, 0 mm]) }
+  usb = extrude(usb_plan, 3.0 mm)
+  color usb "#c3c8cc"
+  sketch user_button_plan on xy(1.6 mm) { shape = circle(d: 5 mm, center: [-8 mm, -9 mm]) }
+  user_button = extrude(user_button_plan, 4.4 mm)
+  color user_button "#2f6fb3"
+  sketch reset_button_plan on xy(1.6 mm) { shape = circle(d: 5 mm, center: [-8 mm, 9 mm]) }
+  reset_button = extrude(reset_button_plan, 4.4 mm)
+  color reset_button "#222222"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

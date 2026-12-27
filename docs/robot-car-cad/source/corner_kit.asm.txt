@@ -1,0 +1,14 @@
+partdown 3
+assembly "Corner bracket with bolts and T-nuts" {
+  use bracket = part("corner_bracket.part")
+  use bolt_a = part("m5_bolt.part", length: 8 mm)
+  use bolt_b = part("m5_bolt.part", length: 8 mm)
+  use nut_a = part("t_nut.part")
+  use nut_b = part("t_nut.part")
+  joint ja = fixed(bracket.a_top, bolt_a.seat)
+  joint jb = fixed(bracket.b_top, bolt_b.seat)
+  joint jc = fixed(bracket.a_under, nut_a.seat)
+  joint jd = fixed(bracket.b_under, nut_b.seat)
+  fit ta = threaded(bolt_a, nut_a)
+  fit tb = threaded(bolt_b, nut_b)
+}

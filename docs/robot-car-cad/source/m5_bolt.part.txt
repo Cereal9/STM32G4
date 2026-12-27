@@ -1,0 +1,16 @@
+partdown 3
+part "M5 button-head bolt" {
+  material "304 stainless"
+  color "#7d858c"
+  bought
+  designation "ISO 7380 M5 x {length:mm}"
+  param length = 12 mm in 6 mm..60 mm "Length"
+  sketch head_plan on xy { head = circle(d: 9.5 mm) }
+  head = extrude(head_plan, 2.75 mm)
+  dome = chamfer(edges(head.end), 1.2 mm)
+  sketch shank_plan on xy { shank = circle(d: 5 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch key_plan on head.end { key = ngon(6, across: 3 mm) }
+  key = cut(key_plan, depth: 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

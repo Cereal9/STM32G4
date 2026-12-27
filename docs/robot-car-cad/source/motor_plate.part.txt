@@ -1,0 +1,28 @@
+partdown 3
+part "Steering motor plate (1/4 in aluminum)" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by waterjet
+  sketch plan on xy { outline = rect(5.5 inch, 4.75 inch, center: [0.25 inch, 0], corner: 0.5 inch) }
+  // Hangs the wiper motor under the front plate.
+  sheet = extrude(plan, 0.25 inch)
+  shaft_hole = hole(sheet.top, at: [0, 0], d: 24 mm)
+  motor_screws = hole(sheet.top, at: [[28.579 mm, -16.5 mm], [-28.579 mm, -16.5 mm], [-0.0 mm, 33.0 mm]], d: 6.6 mm)
+  post_bolts = hole(sheet.top, at: grid(center: [0.25 inch, 0], count: [2, 2], step: [4.5 inch, 3.875 inch]), d: 0.344 inch)
+  sensor_screws = hole(sheet.top, at: [[-19 mm, -40 mm], [19 mm, -40 mm]], thread: "M3")
+  frame top = place(origin: [0, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame ms0 = place(origin: [28.579 mm, -16.5 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame ms1 = place(origin: [-28.579 mm, -16.5 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame ms2 = place(origin: [-0.0 mm, 33.0 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pt0 = place(origin: [-2 inch, -1.9375 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pb0 = place(origin: [-2 inch, -1.9375 inch, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pt1 = place(origin: [2.5 inch, -1.9375 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pb1 = place(origin: [2.5 inch, -1.9375 inch, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pt2 = place(origin: [-2 inch, 1.9375 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pb2 = place(origin: [-2 inch, 1.9375 inch, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pt3 = place(origin: [2.5 inch, 1.9375 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pb3 = place(origin: [2.5 inch, 1.9375 inch, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame sensor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

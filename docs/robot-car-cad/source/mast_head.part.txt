@@ -1,0 +1,26 @@
+partdown 3
+part "Camera head" {
+  material "PETG"
+  color "#d9772f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param offset = 38 mm in 34 mm..50 mm "Camera to mast, sideways"
+  sketch top_plan on xy { outline = rect(offset + 46 mm, 46 mm, center: [offset / 2 - 1 mm, -9 mm], corner: 4 mm) }
+  // Bolts to the top of the mast and holds the camera beside it, so the cable drops clear of the mast.
+  shelf = extrude(top_plan, 8 mm)
+  sketch face_plan on xy { face = rect(44 mm, 5 mm, center: [offset, -29.5 mm]) }
+  // The camera hangs on the front, just below.
+  face = extrude(face_plan, 41 mm, down: true)
+  mast_bolts = hole(shelf.top, at: [[-10 mm, 0], [10 mm, 0]], d: 5.5 mm, counterbore_d: 10.5 mm, counterbore_depth: 3.6 mm)
+  camera_holes = hole(face.front, at: [[offset - 10.5 mm, -11 mm], [offset + 10.5 mm, -11 mm], [offset - 10.5 mm, -23.5 mm], [offset + 10.5 mm, -23.5 mm]], d: 1.7 mm)
+  sketch notch_plan on face.front { notch = rect(24 mm, 16 mm, center: [offset, -34.3 mm]) }
+  // Open at the bottom, so the socket has room and the flat cable hangs straight down with no fold.
+  notch = cut(notch_plan, depth: 5 mm)
+  sketch relief_plan on face.front { relief = rect(15 mm, 15 mm, center: [offset, -18 mm]) }
+  // Clears the small parts on the back of the camera board.
+  relief = cut(relief_plan, depth: 1.5 mm)
+  frame bolt0 = place(origin: [-10 mm, 0, 4.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt1 = place(origin: [10 mm, 0, 4.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [offset, -32 mm, -17.25 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

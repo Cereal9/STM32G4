@@ -1,0 +1,21 @@
+partdown 3
+part "Motor drive plate (1/8 in aluminum)" {
+  material "6061-T6"
+  color "#b4bcc3"
+  made by saw then drill
+  or made by laser
+  or made by waterjet
+  sketch plan on xy { outline = rect(4.5 inch, 6 inch, corner: 0.25 inch) }
+  // why: one ODrive beside each rear motor, so the motor and sensor wires stay short. The plate also carries away its heat.
+  sheet = extrude(plan, 0.125 inch)
+  deck_bolts = hole(sheet.top, at: [[-48 mm, -67 mm], [-48 mm, 67 mm], [48 mm, -67 mm], [48 mm, 67 mm]], d: 5.5 mm)
+  // Tapped by hand for the module screws and standoffs.
+  m3_taps = hole(sheet.top, at: [[-31 mm, 1 mm], [-31 mm, 63 mm], [31 mm, 1 mm], [31 mm, 63 mm], [-13 mm, -57 mm], [-13 mm, -33 mm], [13 mm, -57 mm], [13 mm, -33 mm]], thread: "M3")
+  frame at_spread = place(origin: [0 mm, 32 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_brake = place(origin: [0 mm, -45 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb0 = place(origin: [-48 mm, -67 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb1 = place(origin: [-48 mm, 67 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb2 = place(origin: [48 mm, -67 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb3 = place(origin: [48 mm, 67 mm, 3.175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

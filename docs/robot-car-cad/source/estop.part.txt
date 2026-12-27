@@ -1,0 +1,25 @@
+partdown 3
+part "E-stop button in its box" {
+  material "ABS"
+  color "#f2c230"
+  bought
+  designation "22 mm twist-release mushroom e-stop with enclosure"
+  sketch box_plan on xy(0 mm) { shape = rect(68 mm, 68 mm, center: [0 mm, 0 mm], corner: 5 mm) }
+  box = extrude(box_plan, 52 mm)
+  sketch collar_plan on xy(52 mm) { shape = circle(d: 30 mm, center: [0 mm, 0 mm]) }
+  collar = extrude(collar_plan, 6 mm)
+  color collar "#23272b"
+  sketch neck_plan on xy(58 mm) { shape = circle(d: 22 mm, center: [0 mm, 0 mm]) }
+  neck = extrude(neck_plan, 8 mm)
+  color neck "#c7281d"
+  sketch mushroom_plan on xy(66 mm) { shape = circle(d: 40 mm, center: [0 mm, 0 mm]) }
+  mushroom = extrude(mushroom_plan, 12 mm)
+  color mushroom "#d3261a"
+  sketch taps_plan on xy(12 mm) { shape = circle(d: 3.3 mm, center: [-24 mm, -24 mm]) + circle(d: 3.3 mm, center: [24 mm, 24 mm]) + circle(d: 3.3 mm, center: [-24 mm, 24 mm]) + circle(d: 3.3 mm, center: [24 mm, -24 mm]) }
+  taps = cut(taps_plan, depth: 13 mm)
+  frame fix0 = place(origin: [-24 mm, -24 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame fix1 = place(origin: [24 mm, 24 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame fix2 = place(origin: [-24 mm, 24 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame fix3 = place(origin: [24 mm, -24 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Kingpin bracket (from the spindle set)" {
+  material "1018 steel"
+  color "#3a3f44"
+  bought
+  designation "From the go-kart spindle set, drilled for two 3/8 in bolts"
+  // rough: sizes are from a typical 5/8 in kart bracket. Measure yours before drilling the drop plates.
+  sketch side on xz(13.405 inch) {
+    u = rect(2.1 inch, 3 inch, center: [13.3 inch, 5.19 inch]) - rect(3 inch, 2.5 inch, center: [14 inch, 5.19 inch])
+  }
+  channel = extrude(side, 1.19 inch)
+  sketch ear_plan on xy(6.69 inch) { keep_ears = slot(from: [11 inch, -14 inch], to: [13.75 inch, -14 inch], width: 1.19 inch) }
+  ears = cut(ear_plan, outside: true)
+  pivot = hole(channel.top, at: [13.75 inch, -14 inch], d: 0.51 inch)
+  bolts = hole(place(origin: [12.5 inch, -14 inch, 5.19 inch], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, 0.85 inch], [0, -0.85 inch]], d: 0.406 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_low = place(origin: [12.5 inch, -14 inch, 4.34 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_high = place(origin: [12.5 inch, -14 inch, 6.04 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame swivel = place(origin: [13.75 inch, -14 inch, 5.19 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_top = place(origin: [13.75 inch, -14 inch, 6.69 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_bottom = place(origin: [13.75 inch, -14 inch, 3.69 inch], z: [0, 0, -1], x: [1, 0, 0])
+}

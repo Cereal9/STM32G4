@@ -1,0 +1,28 @@
+partdown 3
+part "Rear inner plate" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by waterjet
+  or made by machine
+  param thick = 0.25 inch in 0.25 inch..0.5 inch "Thickness"
+  param axle_d = 12 mm in 10 mm..16 mm "Motor axle diameter"
+  param axle_flat = 10 mm in 8 mm..14 mm "Across the axle flats"
+  sketch side on yz(12 inch) {
+    outline = polygon([[11.5 inch, 11.55 inch], [11.5 inch, 8 inch], [12.4 inch, 4 inch], [15.6 inch, 4 inch], [16.5 inch, 8 inch], [16.5 inch, 11.55 inch]], corner: 0.3 inch)
+  }
+  // Hangs from the outside of the rail and holds one end of the motor axle.
+  plate = extrude(side, thick)
+  // why: a closed hole with two flats. The axle is meant to stay captive if a nut works loose, and the flats stop it turning.
+  sketch axle_shape on plate.right { d_hole = circle(d: axle_d + 0.2 mm, center: [14 inch, 5 inch]) & rect(axle_d + 1 mm, axle_flat + 0.15 mm, center: [14 inch, 5 inch]) }
+  axle_hole = cut(axle_shape)
+  low_bolts = hole(plate.right, at: [[12.1 inch, 10 inch + 10 mm], [14 inch, 10 inch + 10 mm], [15.9 inch, 10 inch + 10 mm]], d: 5.5 mm)
+  high_bolts = hole(plate.right, at: [[12 inch, 10 inch + 30 mm], [13.3 inch, 10 inch + 30 mm], [14.7 inch, 10 inch + 30 mm], [16 inch, 10 inch + 30 mm]], d: 5.5 mm)
+  brace_bolt = hole(plate.right, at: [14 inch, 6.2 inch], d: 0.344 inch)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_out = axis(low_bolts, at: plate.right)
+  frame low_in = axis(low_bolts, at: plate.left)
+  frame high_in = axis(high_bolts, at: plate.left)
+  frame brace_out = axis(brace_bolt, at: plate.right)
+  frame axle_in = place(origin: [12 inch, 14 inch, 5 inch], z: [-1, 0, 0], x: [0, 1, 0])
+}

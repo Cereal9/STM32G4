@@ -1,0 +1,27 @@
+partdown 3
+part "Rear hub motor wheel (36 V 350 W, 10 in)" {
+  material "Motor, rubber and aluminum" (density: 2500 kg/m3)
+  mass 4.6 kg
+  color "#26282a"
+  bought
+  designation "G30-style 36 V 350 W hub motor wheel, 60/70-6.5 tire"
+  // rough: the motor's body width is a guess until you measure one.
+  param body = 3.2 inch in 2.2 inch..4.4 inch "Motor body width"
+  sketch motor_half on xz {
+    drum = path([-body / 2, 0], line([body / 2, 0]), line([body / 2, 1.1 inch]), line([body / 2 - 0.35 inch, 2.7 inch]), line([1.05 inch, 3.05 inch]), line([1.05 inch, 3.45 inch]), line([-1.05 inch, 3.45 inch]), line([-1.05 inch, 3.05 inch]), line([-body / 2 + 0.35 inch, 2.7 inch]), line([-body / 2, 1.1 inch]))
+  }
+  motor = revolve(motor_half, axis: x)
+  sketch tire_half on xz {
+    carcass = path([-1 inch, 3.3 inch], arc([-0.85 inch, 4.72 inch], through: [-1.18 inch, 4.1 inch]), arc([0.85 inch, 4.72 inch], through: [0, 5 inch]), arc([1 inch, 3.3 inch], through: [1.18 inch, 4.1 inch]))
+    grooves = rect(0.1 inch, 0.3 inch, center: [-0.35 inch, 5.03 inch]) + rect(0.1 inch, 0.3 inch, center: [0.35 inch, 5.03 inch])
+    tread = carcass - grooves
+  }
+  tire = revolve(tire_half, axis: x)
+  sketch notch_plan on yz { notches = spin(rect(0.12 inch, 0.42 inch, center: [0, 4.98 inch]), count: 36) }
+  notches_right = cut(notch_plan, depth: 1 inch, from: -1.5 inch)
+  notches_left = cut(notch_plan, depth: 1 inch, from: 0.5 inch)
+  axle_bore = hole(place(origin: [3 inch, 0, 0], z: [1, 0, 0]), at: [0, 0], d: 21 mm)
+  cover_screws = hole(place(origin: [body / 2 - 0.2 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: ring(center: [0, 0], d: 4 inch, count: 8), d: 0.22 inch, depth: 0.08 inch)
+  color motor "#b8bfc5"
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

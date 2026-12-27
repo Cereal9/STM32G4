@@ -1,0 +1,18 @@
+partdown 3
+part "Battery side rail (1-1/2 in angle)" {
+  material "6061-T6"
+  color "#8f989f"
+  made by saw then drill
+  or made by machine
+  param length = 17.75 inch in 14 inch..18 inch "Length"
+  sketch end_view on xz { angle = polygon([[0, 0], [1.5 inch, 0], [1.5 inch, 0.125 inch], [0.125 inch, 0.125 inch], [0.125 inch, 1.5 inch], [0, 1.5 inch]]) }
+  // Runs between two cross members, so the pack hangs on the frame and not on the plastic deck.
+  bar = extrude(end_view, length, both: true)
+  sketch slot_plan on yz { slots = rect(30 mm, 5 mm, center: [-90 mm, 12 mm]) + rect(30 mm, 5 mm, center: [90 mm, 12 mm]) }
+  // The hold-down straps thread through here.
+  slots = cut(slot_plan, depth: 20 mm, both: true)
+  bolts = hole(bar.bottom, at: [[0.925 inch, 8.25 inch], [0.925 inch, -8.25 inch]], d: 5.5 mm)
+  frame bolt0 = place(origin: [0.925 inch, 8.25 inch, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt1 = place(origin: [0.925 inch, -8.25 inch, 0.125 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

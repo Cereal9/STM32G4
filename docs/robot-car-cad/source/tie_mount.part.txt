@@ -1,0 +1,15 @@
+partdown 3
+part "Screw-down cable tie mount" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#eceae2"
+  bought
+  designation "Nylon cable tie mount, one M4 or No. 8 screw, about 18 x 11 mm"
+  sketch base_plan on xy { base = rect(18 mm, 11 mm, corner: 2 mm) }
+  base = extrude(base_plan, 6.5 mm)
+  sketch tunnel_plan on xz(10 mm) { tunnels = rect(3.6 mm, 2 mm, center: [-6.1 mm, 3.2 mm]) + rect(3.6 mm, 2 mm, center: [6.1 mm, 3.2 mm]) }
+  // The tie passes under here.
+  tunnels = cut(tunnel_plan, depth: 20 mm)
+  screw = hole(base.top, at: [0, 0], d: 4.4 mm, counterbore_d: 8 mm, counterbore_depth: 3.4 mm)
+  frame screw_seat = place(origin: [0, 0, 3.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

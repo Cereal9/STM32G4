@@ -1,0 +1,17 @@
+partdown 3
+part "Rubber grommet" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#2b2d2f"
+  bought
+  designation "Rubber grommet for a 1-1/8 in hole in 1/4 in panel, about 3/4 in bore"
+  // rough: flange sizes are typical.
+  let inner = 19 mm
+  sketch lip_plan on xy { lip = circle(d: 36 mm) - circle(d: inner) }
+  lip = extrude(lip_plan, 2.5 mm)
+  sketch neck_plan on xy { neck = circle(d: 28.4 mm) - circle(d: inner) }
+  // why: rubber between the cable and the drilled edge.
+  neck = extrude(neck_plan, 6.4 mm, down: true)
+  sketch under_plan on xy(-6.4 mm) { under = circle(d: 34 mm) - circle(d: inner) }
+  under = extrude(under_plan, 2.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

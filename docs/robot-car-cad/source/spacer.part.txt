@@ -1,0 +1,14 @@
+partdown 3
+part "Axle spacer" {
+  material "1018 steel"
+  color "#c9a75a"
+  bought
+  designation "5/8 in bore steel spacer x {length:in}"
+  param bore = 0.63 inch in 0.3 inch..1 inch "Bore"
+  param od = 0.9 inch in 0.4 inch..1.5 inch "Outside"
+  param length = 0.65 inch in 0.03 inch..2 inch "Length"
+  sketch plan on xy { ring = circle(d: od) - circle(d: bore) }
+  body = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame far = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

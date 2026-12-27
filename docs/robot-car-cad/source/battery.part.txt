@@ -1,0 +1,21 @@
+partdown 3
+part "Battery, 36V 20Ah" {
+  mass 4400 g
+  color "#2e6f8e"
+  bought
+  designation "36V 20Ah Li-ion pack, 30 A BMS, with charger"
+  // rough: 365 x 95 x 135 mm from the seller's listing. Measure yours before you drill the tray.
+  param long = 365 mm in 250 mm..420 mm "Length"
+  param wide = 135 mm in 80 mm..150 mm "Width"
+  param tall = 95 mm in 60 mm..120 mm "Height"
+  sketch side on xz { outline = rect(wide, tall, center: [0, tall / 2], corner: 10 mm) }
+  pack = extrude(side, long, both: true)
+  sketch wrap_plan on xz { band = rect(wide + 0.6 mm, tall + 0.3 mm, center: [0, tall / 2 + 0.15 mm], corner: 10 mm) }
+  label = extrude(wrap_plan, long * 0.3, both: true)
+  color label "#e8ecee"
+  // why: the discharge lead faces the back, right beside the fuse.
+  sketch lead_plan on xz(-long / 2) { leads = circle(d: 6 mm, center: [50 mm, 60 mm]) + circle(d: 6 mm, center: [42 mm, 60 mm]) }
+  leads = extrude(lead_plan, 14 mm, down: true)
+  color leads "#23272b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,143 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "street",
+ "design": {},
+ "joints": {
+  "rear_r.spin": {
+   "sound": "motor"
+  },
+  "rear_l.spin": {
+   "sound": "motor"
+  }
+ },
+ "props": {},
+ "camera": {
+  "from": [
+   "-38 deg",
+   "12 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   0,
+   "230 mm"
+  ],
+  "span": "2100 mm"
+ },
+ "scenes": [
+  {
+   "title": "Drive and steer",
+   "inputs": [
+    "rear_r.wheel.zsize >= 200 mm"
+   ],
+   "duration": "9 s",
+   "expect": [
+    "travel of design over 3 m",
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "6 s",
+     "drive": "rear_r.spin",
+     "to": "2700 deg",
+     "most": "25 N\u00b7m",
+     "button": "Drive it"
+    },
+    {
+     "t": "0.5 s",
+     "for": "6 s",
+     "drive": "rear_l.spin",
+     "to": "2700 deg",
+     "most": "25 N\u00b7m"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.8 s",
+     "drive": "steer",
+     "to": "18 deg",
+     "most": "15 N\u00b7m",
+     "hold": "0.8 s"
+    },
+    {
+     "t": "3.2 s",
+     "for": "1.4 s",
+     "drive": "steer",
+     "to": "-18 deg",
+     "most": "15 N\u00b7m",
+     "hold": "0.8 s"
+    },
+    {
+     "t": "5.4 s",
+     "for": "0.8 s",
+     "drive": "steer",
+     "to": 0,
+     "most": "15 N\u00b7m",
+     "hold": "999 s"
+    }
+   ]
+  },
+  {
+   "title": "Over a board",
+   "inputs": [
+    "rear_r.wheel.zsize >= 200 mm"
+   ],
+   "duration": "8 s",
+   "expect": [
+    "travel of design over 2 m",
+    "design stays upright"
+   ],
+   "props": {
+    "board": {
+     "shapes": [
+      {
+       "box": [
+        "1400 mm",
+        "140 mm",
+        "38 mm"
+       ],
+       "round": "2 mm"
+      }
+     ],
+     "material": "pine",
+     "color": "#c99a5b",
+     "at": [
+      0,
+      "-1100 mm",
+      "19 mm"
+     ],
+     "fixed": true
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "rear_r.spin",
+     "to": "1600 deg",
+     "most": "25 N\u00b7m",
+     "button": "Roll over it"
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "rear_l.spin",
+     "to": "1600 deg",
+     "most": "25 N\u00b7m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.3 s",
+     "drive": "steer",
+     "to": 0,
+     "most": "15 N\u00b7m",
+     "hold": "999 s"
+    }
+   ]
+  }
+ ]
+}

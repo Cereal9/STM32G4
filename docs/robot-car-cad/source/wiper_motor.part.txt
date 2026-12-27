@@ -1,0 +1,21 @@
+partdown 3
+part "Steering motor (12V wiper motor)" {
+  mass 1300 g
+  color "#70787f"
+  bought
+  designation "12V windshield wiper motor, rewired to run both ways"
+  // rough: a typical wiper motor. Measure yours, then move the three screws and the shaft hole to suit.
+  sketch gear_plan on xy { gearbox = circle(d: 92 mm) + rect(60 mm, 60 mm, center: [30 mm, 0], corner: 6 mm) }
+  gearbox = extrude(gear_plan, 46 mm)
+  color gearbox "#aab1b7"
+  sketch can_plan on yz(50 mm) { can = circle(d: 54 mm, center: [0, 28 mm]) }
+  can = extrude(can_plan, 88 mm)
+  can_end = chamfer(edges(can.end), 5 mm)
+  sketch shaft_plan on xy { shaft = circle(d: 10 mm) }
+  // Turns the crank. The worm gear should hold it still when the power is off.
+  shaft = extrude(shaft_plan, 31.9425 mm, down: true)
+  screw_holes = hole(gearbox.bottom, at: ring(center: [0, 0], d: 66 mm, count: 3, start: 30 deg), thread: "M6", depth: 12 mm)
+  frame shaft_end = place(origin: [0, 0, -31.9425 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_seat = place(origin: [0, 0, -23.9425 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

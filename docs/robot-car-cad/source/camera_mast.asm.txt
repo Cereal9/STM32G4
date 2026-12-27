@@ -1,0 +1,18 @@
+partdown 3
+assembly "Camera mast" {
+  use mast = part("mast.part")
+  use head = part("mast_head.part")
+  use head_bolts = part("m5_bolt.part", length: 12 mm, copies: 2)
+  use camera = part("pi_camera.part")
+  use camera_screws = part("small_screw.part", d: 2 mm, length: 6 mm, copies: 4)
+  joint j1 = fixed(mast.top, head.seat, same_way: true)
+  joint j2 = fixed(head.bolt0, head_bolts[0].seat)
+  joint j3 = fixed(head.bolt1, head_bolts[1].seat)
+  joint j4 = fixed(head.camera, camera.seat, same_way: true)
+  joint c0 = fixed(camera.fix0, camera_screws[0].seat)
+  joint c1 = fixed(camera.fix1, camera_screws[1].seat)
+  joint c2 = fixed(camera.fix2, camera_screws[2].seat)
+  joint c3 = fixed(camera.fix3, camera_screws[3].seat)
+  fit f1 = threaded(head_bolts, mast)
+  fit f2 = threaded(camera_screws, head)
+}

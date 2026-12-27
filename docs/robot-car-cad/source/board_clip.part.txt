@@ -1,0 +1,13 @@
+partdown 3
+part "Board corner clip" {
+  material "PETG"
+  color "#d9772f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = rect(11 mm, 16 mm, center: [-1.5 mm, 0], corner: 1.5 mm) }
+  // Overlaps one corner of the Nucleo by about 2 mm and shares the standoff screw.
+  tab = extrude(plan, 4 mm)
+  screw = hole(tab.top, at: [0, 0], d: 3.4 mm)
+  frame top = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

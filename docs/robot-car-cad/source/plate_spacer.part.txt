@@ -1,0 +1,13 @@
+partdown 3
+part "Nylon spacer under the electronics plate" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#eceae2"
+  bought
+  designation "Nylon spacer, M5 x {tall:mm}"
+  param tall = 6 mm in 3 mm..12 mm "Height"
+  sketch plan on xy { ring = circle(d: 12 mm) - circle(d: 5.3 mm) }
+  // Leaves an air gap, so a warm plate and the standoff studs stay off the plastic deck.
+  body = extrude(plan, tall)
+  frame top = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

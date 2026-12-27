@@ -54,7 +54,8 @@ If you have Microsoft's C/C++ or Makefile Tools extensions installed, disable th
 | `linker/` | Linker script |
 | `lib/cmsis-device-g4` | ST device headers, startup and `SystemInit` (submodule) |
 | `lib/cmsis-core` | Arm CMSIS core headers (submodule) |
-| `docs/` | Build tracker snapshot and the 3D robot model |
+| `docs/` | Build tracker snapshot and the older 3D robot model |
+| `docs/robot-car-cad/` | Current CAD of the car: STEP file, templates, parts list and build steps |
 
 ## Conventions
 

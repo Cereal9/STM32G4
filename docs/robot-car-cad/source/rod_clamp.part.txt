@@ -1,0 +1,18 @@
+partdown 3
+part "Tie rod clamp block" {
+  material "6061-T6"
+  color "#aeb6bd"
+  made by saw then drill
+  or made by machine
+  sketch side on yz { outline = rect(1.5 inch, 1.5 inch, center: [0, 4.95 mm], corner: 1 mm) - circle(d: 16.7 mm) }
+  // Slides onto the tie rod before its rod end goes on.
+  block = extrude(side, 1.25 inch, both: true)
+  // why: stops short of the tie rod's bore.
+  link_tap = hole(block.top, at: [0, 0], thread: "5/16-24", depth: 14.5 mm)
+  clamp_taps = hole(block.bottom, at: [[-8 mm, 0], [8 mm, 0]], thread: "M5", depth: 8 mm)
+  frame rod = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 25.5875 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame washer_seat = place(origin: [0, 0, 24 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp0 = place(origin: [-8 mm, 0, -15.112 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame clamp1 = place(origin: [8 mm, 0, -15.112 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

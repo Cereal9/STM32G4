@@ -1,0 +1,24 @@
+partdown 3
+part "Current sensor (INA228 and shunt)" {
+  material "Nylon" (density: 1600 kg/m3)
+  color "#23272b"
+  bought
+  designation "INA228 breakout with external shunt, phase 5"
+  sketch base_plan on xy(0 mm) { shape = rect(28 mm, 70 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  base = extrude(base_plan, 6 mm)
+  sketch shunt_plan on xy(6 mm) { shape = rect(16 mm, 46 mm, center: [0 mm, -6 mm]) }
+  shunt = extrude(shunt_plan, 8 mm)
+  color shunt "#b9873a"
+  // The INA228 board reads the drop across the shunt.
+  sketch sensor_plan on xy(14 mm) { shape = rect(22 mm, 20 mm, center: [0 mm, -6 mm]) }
+  sensor = extrude(sensor_plan, 1.6 mm)
+  color sensor "#7b3fa0"
+  sketch sensor_chip_plan on xy(15.6 mm) { shape = rect(4 mm, 4 mm, center: [0 mm, -6 mm]) }
+  sensor_chip = extrude(sensor_chip_plan, 1.2 mm)
+  color sensor_chip "#111111"
+  sketch holes_plan on xy(6 mm) { shape = circle(d: 3.3 mm, center: [-10 mm, -31 mm]) + circle(d: 3.3 mm, center: [10 mm, 31 mm]) }
+  holes = cut(holes_plan, depth: 7 mm)
+  frame fix0 = place(origin: [-10 mm, -31 mm, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fix1 = place(origin: [10 mm, 31 mm, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

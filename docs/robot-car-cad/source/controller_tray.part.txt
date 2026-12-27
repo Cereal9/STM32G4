@@ -1,0 +1,27 @@
+partdown 3
+part "Controller tray" {
+  material "PETG"
+  color "#d9772f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // The four screws use these spacings. Lay out your own STM32G474 board with M3 holes on the same ones and it drops on in place of this tray.
+  param mount_x = 92 mm in 88 mm..110 mm "Hole spacing, long way"
+  param mount_y = 60 mm in 40 mm..66 mm "Hole spacing, short way"
+  param stand = 12 mm in 10 mm..20 mm "Board height"
+  sketch outside on xy { outline = rect(100 mm, 78 mm, corner: 4 mm) }
+  // Room under the board for its long header pins.
+  block = extrude(outside, stand + 1.6 mm)
+  sketch well_plan on xy(stand + 1.6 mm) { well = rect(77 mm, 72 mm) }
+  well = cut(well_plan, depth: stand - 0.8 mm)
+  sketch board_plan on xy(stand + 1.6 mm) { nest = rect(83.1 mm, 70.6 mm) }
+  // The board rests on the two short ends.
+  nest = cut(board_plan, depth: 1.6 mm)
+  sketch side_plan on xz(60 mm) { windows = rect(56 mm, 20 mm, center: [0, 15 mm]) }
+  // Open sides let jumper wires out.
+  windows = cut(side_plan, depth: 120 mm)
+  sketch vent_plan on xy(3 mm) { vents = rect(8 mm, 48 mm, center: [-24 mm, 0]) + rect(8 mm, 48 mm, center: [-8 mm, 0]) + rect(8 mm, 48 mm, center: [8 mm, 0]) + rect(8 mm, 48 mm, center: [24 mm, 0]) }
+  vents = cut(vent_plan, depth: 5 mm)
+  screws = hole(block.top, at: grid(center: [0, 0], count: [2, 2], step: [mount_x, mount_y]), d: 3.4 mm)
+  frame board = place(origin: [0, 0, stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

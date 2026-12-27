@@ -1,0 +1,19 @@
+partdown 3
+part "Threaded standoff" {
+  material "6061-T6"
+  color "#b9c0c6"
+  bought
+  designation "M{d:mm} male-female hex standoff, {tall:mm} tall, {stud:mm} stud"
+  param d = 3 mm in 2 mm..4 mm "Thread"
+  param across = 5.5 mm in 4 mm..8 mm "Across the flats"
+  param tall = 10 mm in 5 mm..30 mm "Height"
+  param stud = 5 mm in 3 mm..12 mm "Stud length"
+  sketch hex_plan on xy { hex = ngon(6, across: across) }
+  body = extrude(hex_plan, tall)
+  sketch stud_plan on xy { rod = circle(d: d) }
+  // Screws into the tapped plate.
+  threaded_end = extrude(stud_plan, stud, down: true)
+  bore = hole(body.top, at: [0, 0], d: d * 0.83, depth: tall - 1.5 mm)
+  frame top = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
