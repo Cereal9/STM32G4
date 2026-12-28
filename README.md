@@ -1,7 +1,31 @@
 # STM32G4
 Bare-metal STM32G474 firmware for a large RC-style robot car. Register-level drivers (no HAL), FDCAN motor control, steering servo loop and power monitoring, built with Make and arm-none-eabi-gcc and tested in GitHub Actions CI.
 
+![CAD render of the robot car: black deck, blue battery, four 10 inch wheels](docs/images/car-hero.jpg)
+
+*CAD render. The car is designed but not built yet.*
+
 Target board: **NUCLEO-G474RE** (STM32G474RE, Cortex-M4F, 170 MHz, 512 KB flash, 128 KB SRAM).
+
+## The car
+
+A four-wheel robot car, about 38 in long and 95 lb before wiring. Each rear wheel has its own hub motor. A 12V wiper motor steers the front wheels.
+
+| Part | Choice |
+| --- | --- |
+| Controller | NUCLEO-G474RE running this firmware |
+| Rear drive | Two 36V hub motors, each on an ODrive S1 over CAN |
+| Steering | Wiper motor through a BTS7960, angle from an AS5600 |
+| Power | 36V 20Ah battery, 100 A contactor and an e-stop |
+| Frame | 2040 aluminum extrusion with a 1/4 in HDPE deck |
+
+![CAD render with the battery, deck, frame, wheels and steering pulled apart](docs/images/car-exploded.jpg)
+
+- [CAD files and build steps](docs/robot-car-cad/): STEP file, templates and assembly
+- [Live 3D model](https://claude.ai/artifact/VVSEQJgZmJNP2GGb7ZGBrn) (private, owner only)
+- [Parts to order](docs/parts-to-order.md) for the next two phases
+
+**Status:** Phase 0 is done. The Nucleo sends speed commands over CAN, and a small gimbal motor follows them using this repo's own motor control code in [`esc1/`](esc1/). Next is the power system and rear drive.
 
 ## Getting started
 
@@ -55,6 +79,7 @@ If you have Microsoft's C/C++ or Makefile Tools extensions installed, disable th
 | `lib/cmsis-device-g4` | ST device headers, startup and `SystemInit` (submodule) |
 | `lib/cmsis-core` | Arm CMSIS core headers (submodule) |
 | `docs/` | Build tracker snapshot and the older 3D robot model |
+| `docs/images/` | Renders of the car |
 | `docs/robot-car-cad/` | Current CAD of the car: STEP file, templates, parts list and build steps |
 
 ## Conventions
